@@ -1,0 +1,27 @@
+{
+ "run_at_kst": "2026-12-02T17:19:45+09:00",
+ "mode": "close",
+ "contracts": {
+  "front": {
+   "code": "KR4A016C0004",
+   "label": "2026-12",
+   "expiry": "2026-12-10"
+  },
+  "next": {
+   "code": "KR4A01730006",
+   "label": "2027-03",
+   "expiry": "2027-03-11"
+  },
+  "prev_expiry": "2026-09-10"
+ },
+ "snapshot_investor_fields": {
+  "foreignSettlement": 339,
+  "institutionSettlement": 38,
+  "privateSettlement": -420
+ },
+ "front_rows": 500,
+ "front_last_date": "2026-12-02",
+ "next_rows": 179,
+ "next_last_date": "2026-12-02",
+ "is_trading_day": true
+}
