@@ -23,7 +23,7 @@ def main():
     hook = os.environ.get("DISCORD_WEBHOOK", "").strip()
     if not hook:
         print("DISCORD_WEBHOOK secret is not set; nothing sent.")
-        return 0
+        return 1
     path = os.path.join(ROOT, "reports", "latest.json")
     r = json.load(open(path, encoding="utf-8"))
 
