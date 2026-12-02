@@ -2,16 +2,19 @@ name: collect
 
 on:
   schedule:
-    - cron: "30 22 * * 0-4"   # 07:30 KST Mon-Fri  (night session result)
-    - cron: "10 7 * * 1-5"    # 16:10 KST Mon-Fri  (day session close)
+    - cron: "30 22 * * 0-4"   # 07:30 KST Mon-Fri  morning (night session result)
+    - cron: "0 5 * * 1-5"     # 14:00 KST          intraday
+    - cron: "45 5 * * 1-5"    # 14:45 KST          intraday
+    - cron: "20 6 * * 1-5"    # 15:20 KST          intraday (before closing auction)
+    - cron: "30 9 * * 1-5"    # 18:30 KST          final + correction check
   workflow_dispatch:
     inputs:
       mode:
-        description: "morning | close"
+        description: "morning | intraday | close | final"
         default: "close"
   push:
     branches: [main]
-    paths: ["src/collect.py", "src/analyze.py", "src/daum.py", "src/contracts.py", ".github/workflows/collect.yml", "trigger/**"]
+    paths: ["trigger/**"]
 
 permissions:
   contents: write
@@ -25,8 +28,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -34,27 +35,21 @@ jobs:
       - name: Decide mode
         id: mode
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event_name }}" = "push" ] && [ -f trigger/mode.txt ] && git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^trigger/'; then
-            echo "mode=$(tr -dc 'a-z' < trigger/mode.txt)" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "30 22 * * 0-4" ]; then
-            echo "mode=morning" >> "$GITHUB_OUTPUT"
-          else
-            echo "mode=close" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Connectivity check (Daum API from GitHub runner)
-        run: |
-          curl -s -o /dev/null -w "daum api HTTP %{http_code}\n" \
-            -A "Mozilla/5.0" -H "Referer: https://m.finance.daum.net/domestic/futures" \
-            "https://m.finance.daum.net/api/home/sec?path=%2Fapi%2Ffuture%2FKR4A016C0004%2Fdays%3Fpagination%3Dtrue%26page%3D1%26perPage%3D1"
+          case "${{ github.event_name }}:${{ github.event.schedule }}" in
+            workflow_dispatch:*) m="${{ inputs.mode }}" ;;
+            push:*) m="$(tr -dc 'a-z' < trigger/mode.txt)" ;;
+            "schedule:30 22 * * 0-4") m=morning ;;
+            "schedule:30 9 * * 1-5") m=final ;;
+            schedule:*) m=intraday ;;
+          esac
+          echo "mode=${m:-close}" >> "$GITHUB_OUTPUT"
+          echo "mode=${m:-close}"
 
       - name: Collect
         run: python src/collect.py "${{ steps.mode.outputs.mode }}"
 
       - name: Analyze
-        if: steps.mode.outputs.mode == 'close'
+        if: steps.mode.outputs.mode == 'close' || steps.mode.outputs.mode == 'final'
         run: python src/analyze.py
 
       - name: Commit data
@@ -65,3 +60,9 @@ jobs:
           git diff --cached --quiet && { echo "no changes"; exit 0; }
           git commit -m "data: $(TZ=Asia/Seoul date +%F) ${{ steps.mode.outputs.mode }}"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+
+      - name: Evening correction
+        if: steps.mode.outputs.mode == 'final'
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python src/correction.py

@@ -231,6 +231,32 @@ def main():
     watch = "".join(f'<div class="ins"><b>{esc(i["title"])}</b>{esc(i["text"])}</div>' if isinstance(i, dict) else f'<div class="ins">{esc(i)}</div>' for i in rep.get("watch", []))
     img = lambda k, alt: f'<img src="{charts[k]}" alt="{esc(alt)}">' if k in charts else ""
 
+    # ---- automatic rule reading + intraday snapshots (data/latest.json from analyze.py) ----
+    an = D("data", "latest.json")
+    an = json.load(open(an, encoding="utf-8")) if os.path.exists(an) else {}
+    if an.get("date") != rep["date"]:
+        an = {}
+    rule_html = ""
+    if an:
+        notes = "".join(f"<li>{n}</li>" for n in an.get("reading_notes", []))
+        exp = (f"<p><b>만기 {an['days_to_expiry']}거래일 전</b>이라 최근월물 미결제약정 감소는 방향 신호보다 만기 정리로 봐요. "
+               f"다음 월물 비율({an['rollover']['next_to_front_ratio_pct']:.1f}%)이 더 중요한 숫자예요.</p>") if an.get("expiry_week") else ""
+        rule_html = (f"<div class='box'><b>규칙 기반 자동 판정: {an['reading']}</b>"
+                     f"{f'<ul>{notes}</ul>' if notes else ''}{exp}"
+                     f"<p class='note'>야간 ±{an['scale']['night_flat']}계약, 정규장 ±{an['scale']['regular_flat']:,}계약 미만은 '보합권'으로 보고 방향을 읽지 않아요.</p></div>")
+    intraday_html = ""
+    it = (an.get("intraday") or {}).get("points") if an else None
+    if it:
+        rows = "".join(f"<tr><td>{p['time']}</td><td>{p['price'] if p['price'] is not None else '-'}</td>"
+                       f"<td>{sgn(p['foreign_regular']) if p['foreign_regular'] is not None else sgn(p['foreign_total']) + ' (합계)'}</td>"
+                       f"<td>{sgn(p['oi_change']) if p['oi_change'] is not None else '-'}</td></tr>" for p in it)
+        tail = an["intraday"].get("after_last_point") or {}
+        tail_txt = (f"<p>마지막 스냅샷({tail['from']}) 이후 장 마감까지 외국인은 <b>{sgn(tail['foreign_change'])}계약</b>"
+                    f"{', 미결제약정은 <b>' + sgn(tail['oi_change']) + '계약</b>' if tail.get('oi_change') is not None else ''} 변했어요. 이 구간에 동시호가가 들어 있어요.</p>") if tail.get("foreign_change") is not None else ""
+        intraday_html = (f"</div><div class='sec'><h2>⑦ 장중 흐름 — 언제 샀고 언제 팔았나</h2>"
+                         f"<p class='what'>오후 세 번 찍어 둔 숫자예요. 오후 2시 45분 전 흐름은 그날 지수에, 마지막 1시간 흐름은 다음 날에 더 영향을 준다고 보는 시각이 있어요. 시각은 실제 수집 시각이에요.</p>"
+                         f"<table><tr><th>시각</th><th>선물가</th><th>외국인 누적(낮)</th><th>미결제 변화(전일 대비)</th></tr>{rows}</table>{tail_txt}")
+
     doc = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
 @page {{ size: A4; margin: 14mm 14mm 16mm; @bottom-center {{ content: "코스피200 선물 데일리 브리핑 · {rep['date']} · " counter(page) " / " counter(pages); font-size: 8pt; color: #888; }} }}
 body {{ font-family: '{KFONT}', sans-serif; color: #202124; font-size: 10pt; line-height: 1.6; }}
@@ -285,11 +311,13 @@ ul {{ margin: 0; padding-left: 1.2em; }} dt {{ font-weight: 700; margin-top: 6px
 <div class="box">외국인은 지난 만기 이후 <b>{sgn(cum)}계약</b>을 순매수했어요. 추정 평균 매수가는 <b>{avg:,.2f}</b>이고 현재가와 차이는 <b>{last['close'] - avg:+,.2f}pt</b>예요. 최근 5일 합은 <b>{sgn(sum(fls[-5:]))}</b>계약, 20일 합은 <b>{sgn(sum(fls[-20:]))}</b>계약이에요. 오늘 외국인 거래 규모는 평소 대비 {z:+.2f}로 {'평소보다 뚜렷이 컸어요(±1.5 이상)' if abs(z) >= 1.5 else '평소 범위 안이에요(±1.5 미만)'}.</div>
 <p class="note">추정 평균 매수가는 매일 종가에 샀다고 가정한 근사치예요. 같은 방향으로 늘릴 때만 평균을 다시 계산하고, 이전 월물에서 넘어온 포지션은 넣지 않았어요.</p>
 
+{intraday_html}
 </div><div class="part">2부 · 해석 (숫자에서 읽어낸 추정)</div>
-</div><div class="sec"><h2>⑦ 오늘의 해석</h2>
+</div><div class="sec"><h2>⑧ 오늘의 해석</h2>
 <p class="what">1부 숫자를 근거로 한 추정이에요. 선물은 계약마다 사는 쪽과 파는 쪽이 같이 있어서, 숫자만으로 의도를 확정할 수는 없어요.</p>
+{rule_html}
 {interp}
-</div><div class="sec"><h2>⑧ 내일 볼 것</h2>
+</div><div class="sec"><h2>⑨ 내일 볼 것</h2>
 <p class="what">매수·매도 추천이 아니라, 내일 어떤 숫자가 어떻게 나오면 무슨 뜻인지 정리했어요.</p>
 {watch}
 

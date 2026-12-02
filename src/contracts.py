@@ -12,6 +12,27 @@ from datetime import date, timedelta
 
 MONTH_CHAR = {3: "3", 6: "6", 9: "9", 12: "C"}
 
+# KRX weekday holidays (knowledge/calendar.md). Extend every year.
+HOLIDAYS = {
+    "2026-12-25", "2026-12-31",
+    "2027-01-01", "2027-02-08", "2027-02-09", "2027-03-01", "2027-05-03", "2027-05-05", "2027-05-13",
+    "2027-07-19", "2027-08-16", "2027-09-14", "2027-09-15", "2027-09-16", "2027-10-04", "2027-10-11",
+    "2027-12-27", "2027-12-31",
+}
+
+
+def is_trading_day(d: date) -> bool:
+    return d.weekday() < 5 and d.isoformat() not in HOLIDAYS
+
+
+def trading_days_left(today: date, until: date) -> int:
+    """Trading days after `today` up to and including `until`."""
+    n, d = 0, today + timedelta(days=1)
+    while d <= until:
+        n += is_trading_day(d)
+        d += timedelta(days=1)
+    return n
+
 
 def _isin_check(body: str) -> str:
     digits = "".join(str(int(c, 36)) for c in body)
