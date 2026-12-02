@@ -1,5 +1,5 @@
 {
- "run_at_kst": "2026-12-02T18:13:21+09:00",
+ "run_at_kst": "2026-12-02T20:21:13+09:00",
  "mode": "close",
  "contracts": {
   "front": {
@@ -14,11 +14,8 @@
   },
   "prev_expiry": "2026-09-10"
  },
- "snapshot_investor_fields": {
-  "foreignSettlement": 339,
-  "institutionSettlement": 38,
-  "privateSettlement": -420
- },
+ "calendar_trading_day": true,
+ "snapshot_baseDate": "2026-12-02",
  "front_rows": 500,
  "front_last_date": "2026-12-02",
  "next_rows": 179,
