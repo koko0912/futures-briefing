@@ -28,27 +28,34 @@ def main():
     r = json.load(open(path, encoding="utf-8"))
 
     fields = [{"name": n["label"], "value": n["value"], "inline": True} for n in r.get("numbers", [])][:12]
+    line = lambda t: t["title"] if isinstance(t, dict) else t
     if r.get("interpretation"):
-        fields.append({"name": "해석 (추정)", "value": "\n".join(f"• {t}" for t in r["interpretation"])[:1024], "inline": False})
+        fields.append({"name": "해석 (추정)", "value": "\n".join(f"• {line(t)}" for t in r["interpretation"])[:1024], "inline": False})
     if r.get("watch"):
-        fields.append({"name": "내일 볼 것", "value": "\n".join(f"• {t}" for t in r["watch"])[:1024], "inline": False})
+        fields.append({"name": "내일 볼 것", "value": "\n".join(f"• {line(t)}" for t in r["watch"])[:1024], "inline": False})
 
     embed = {
         "title": f"코스피200 선물 브리핑 · {r['date']} ({r.get('status', '')})",
         "description": r.get("headline", "")[:4000],
         "fields": fields,
-        "footer": {"text": "1부 숫자는 데이터 계산값, 해석은 Claude가 쓴 추정이에요. 투자 조언이 아니에요."},
+        "footer": {"text": "자세한 설명과 차트는 첨부한 PDF에 있어요. 해석은 Claude가 쓴 추정이며 투자 조언이 아니에요."},
     }
-    if r.get("url", "").startswith("https://"):
-        embed["url"] = r["url"]
     payload = {"username": "선물 브리핑", "embeds": [embed]}
-    if r.get("url", "").startswith("https://"):
-        payload["content"] = f"전체 보고서(차트 포함): {r['url']}"
-
-    req = urllib.request.Request(hook, data=json.dumps(payload).encode("utf-8"),
-                                 headers={"Content-Type": "application/json", "User-Agent": "futures-briefing"})
+    pdf = os.path.join(ROOT, "reports", f"briefing-{r['date']}.pdf")
+    boundary = "----futuresbriefing" + str(abs(hash(r["date"])))
+    parts = [("payload_json", None, "application/json", json.dumps(payload, ensure_ascii=False).encode("utf-8"))]
+    if os.path.exists(pdf):
+        parts.append(("files[0]", os.path.basename(pdf), "application/pdf", open(pdf, "rb").read()))
+    else:
+        print("PDF not found, sending text only:", pdf)
+    body = b""
+    for name, fname, ctype, data in parts:
+        disp = f'form-data; name="{name}"' + (f'; filename="{fname}"' if fname else "")
+        body += f"--{boundary}\r\nContent-Disposition: {disp}\r\nContent-Type: {ctype}\r\n\r\n".encode() + data + b"\r\n"
+    body += f"--{boundary}--\r\n".encode()
+    req = urllib.request.Request(hook, data=body, headers={"Content-Type": f"multipart/form-data; boundary={boundary}", "User-Agent": "futures-briefing"})
     try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
+        with urllib.request.urlopen(req, timeout=60) as resp:
             print("discord status", resp.status)
     except urllib.error.HTTPError as e:
         print("discord error", e.code, e.read()[:300])
