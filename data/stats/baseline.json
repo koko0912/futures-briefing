@@ -1,0 +1,326 @@
+{
+ "generated_from": [
+  "KR4A01630008.csv",
+  "KR4A01660005.csv",
+  "KR4A01690002.csv",
+  "KR4A016C0004.csv",
+  "KR4A01730006.csv"
+ ],
+ "baseline": {
+  "range": [
+   "2026-03-12",
+   "2026-12-03"
+  ],
+  "normal": {
+   "foreign": {
+    "n": 167,
+    "mean": 242.6,
+    "std": 3840.5,
+    "p10": -4632.4,
+    "p25": -1831.0,
+    "p50": 273.0,
+    "p75": 2591.0,
+    "p90": 5294.4
+   },
+   "inst": {
+    "n": 167,
+    "mean": -220.9,
+    "std": 3930.5,
+    "p10": -4877.2,
+    "p25": -2491.0,
+    "p50": -457.0,
+    "p75": 2130.0,
+    "p90": 4296.0
+   },
+   "indiv": {
+    "n": 167,
+    "mean": -18.4,
+    "std": 1075.9,
+    "p10": -1343.8,
+    "p25": -626.0,
+    "p50": 19.0,
+    "p75": 748.0,
+    "p90": 1218.0
+   },
+   "oi_total_chg": {
+    "n": 164,
+    "mean": 258.2,
+    "std": 3745.9,
+    "p10": -4849.5,
+    "p25": -2074.5,
+    "p50": 361.0,
+    "p75": 2689.8,
+    "p90": 4977.5
+   },
+   "price_pct": {
+    "n": 164,
+    "mean": 0.1,
+    "std": 4.1,
+    "p10": -5.8,
+    "p25": -2.9,
+    "p50": 0.4,
+    "p75": 2.5,
+    "p90": 5.1
+   },
+   "abs_price_pct": {
+    "n": 164,
+    "mean": 3.1,
+    "std": 2.7,
+    "p10": 0.4,
+    "p25": 1.1,
+    "p50": 2.6,
+    "p75": 4.5,
+    "p90": 6.5
+   }
+  },
+  "expiry_window": {
+   "foreign": {
+    "n": 11,
+    "mean": 2923.6,
+    "std": 4271.8,
+    "p10": -5543.6,
+    "p25": 1288.0,
+    "p50": 2974.0,
+    "p75": 4576.0,
+    "p90": 10332.2
+   },
+   "inst": {
+    "n": 11,
+    "mean": -2440.5,
+    "std": 4102.2,
+    "p10": -9805.2,
+    "p25": -4553.0,
+    "p50": -1633.0,
+    "p75": -1211.0,
+    "p90": 5282.4
+   },
+   "indiv": {
+    "n": 11,
+    "mean": -463.2,
+    "std": 1140.8,
+    "p10": -1423.6,
+    "p25": -1219.0,
+    "p50": -601.0,
+    "p75": -336.0,
+    "p90": 2262.2
+   },
+   "oi_total_chg": {
+    "n": 11,
+    "mean": 2416.2,
+    "std": 4901.6,
+    "p10": -3592.8,
+    "p25": -1103.0,
+    "p50": 905.0,
+    "p75": 4460.0,
+    "p90": 11990.4
+   },
+   "price_pct": {
+    "n": 11,
+    "mean": -0.1,
+    "std": 5.1,
+    "p10": -8.6,
+    "p25": -4.5,
+    "p50": 0.1,
+    "p75": 3.4,
+    "p90": 8.5
+   }
+  }
+ },
+ "expiry_patterns": [
+  {
+   "expiry": "2026-03-12",
+   "path": [
+    {
+     "d": 0,
+     "date": "2026-03-12",
+     "oi_total_chg": -43655,
+     "oi_front_chg": -68094,
+     "oi_next_chg": 24439,
+     "next_ratio_pct": null,
+     "foreign": -6905
+    }
+   ],
+   "late_increase_events": []
+  },
+  {
+   "expiry": "2026-06-11",
+   "path": [
+    {
+     "d": 7,
+     "date": "2026-06-02",
+     "oi_total_chg": -6533,
+     "oi_front_chg": -6809,
+     "oi_next_chg": 276,
+     "next_ratio_pct": 6.6,
+     "foreign": -2558
+    },
+    {
+     "d": 5,
+     "date": "2026-06-04",
+     "oi_total_chg": -587,
+     "oi_front_chg": -1723,
+     "oi_next_chg": 1136,
+     "next_ratio_pct": 7.3,
+     "foreign": 2276
+    },
+    {
+     "d": 4,
+     "date": "2026-06-05",
+     "oi_total_chg": -1156,
+     "oi_front_chg": -2684,
+     "oi_next_chg": 1528,
+     "next_ratio_pct": 8.3,
+     "foreign": 3160
+    },
+    {
+     "d": 3,
+     "date": "2026-06-08",
+     "oi_total_chg": 11252,
+     "oi_front_chg": -20527,
+     "oi_next_chg": 31779,
+     "next_ratio_pct": 29.4,
+     "foreign": 4576
+    },
+    {
+     "d": 2,
+     "date": "2026-06-09",
+     "oi_total_chg": -4202,
+     "oi_front_chg": -39479,
+     "oi_next_chg": 35277,
+     "next_ratio_pct": 68.8,
+     "foreign": -7197
+    },
+    {
+     "d": 1,
+     "date": "2026-06-10",
+     "oi_total_chg": 4460,
+     "oi_front_chg": -39055,
+     "oi_next_chg": 43515,
+     "next_ratio_pct": 156.8,
+     "foreign": 2974
+    },
+    {
+     "d": 0,
+     "date": "2026-06-11",
+     "oi_total_chg": -60697,
+     "oi_front_chg": -79947,
+     "oi_next_chg": 19250,
+     "next_ratio_pct": null,
+     "foreign": -619
+    }
+   ],
+   "late_increase_events": [
+    {
+     "date": "2026-06-08",
+     "d": 3,
+     "oi_up": 11252,
+     "front_chg": -20527,
+     "next_chg": 31779,
+     "next_1to3_front": -78534,
+     "next_1to3_sum": 258,
+     "reversed": false
+    }
+   ]
+  },
+  {
+   "expiry": "2026-09-10",
+   "path": [
+    {
+     "d": 7,
+     "date": "2026-09-01",
+     "oi_total_chg": -888,
+     "oi_front_chg": -1033,
+     "oi_next_chg": 145,
+     "next_ratio_pct": 5.7,
+     "foreign": -3237
+    },
+    {
+     "d": 6,
+     "date": "2026-09-02",
+     "oi_total_chg": -4282,
+     "oi_front_chg": -4236,
+     "oi_next_chg": -46,
+     "next_ratio_pct": 5.8,
+     "foreign": -8107
+    },
+    {
+     "d": 5,
+     "date": "2026-09-03",
+     "oi_total_chg": -1103,
+     "oi_front_chg": -2804,
+     "oi_next_chg": 1701,
+     "next_ratio_pct": 7.0,
+     "foreign": 3077
+    },
+    {
+     "d": 4,
+     "date": "2026-09-04",
+     "oi_total_chg": 905,
+     "oi_front_chg": -1253,
+     "oi_next_chg": 2158,
+     "next_ratio_pct": 8.6,
+     "foreign": 7793
+    },
+    {
+     "d": 3,
+     "date": "2026-09-07",
+     "oi_total_chg": 12175,
+     "oi_front_chg": -12540,
+     "oi_next_chg": 24715,
+     "next_ratio_pct": 27.7,
+     "foreign": 10967
+    },
+    {
+     "d": 2,
+     "date": "2026-09-08",
+     "oi_total_chg": 2675,
+     "oi_front_chg": -34291,
+     "oi_next_chg": 36966,
+     "next_ratio_pct": 73.9,
+     "foreign": 1288
+    },
+    {
+     "d": 1,
+     "date": "2026-09-09",
+     "oi_total_chg": -127,
+     "oi_front_chg": -35735,
+     "oi_next_chg": 35608,
+     "next_ratio_pct": 169.4,
+     "foreign": 2176
+    },
+    {
+     "d": 0,
+     "date": "2026-09-10",
+     "oi_total_chg": -47070,
+     "oi_front_chg": -64877,
+     "oi_next_chg": 17807,
+     "next_ratio_pct": null,
+     "foreign": -7086
+    }
+   ],
+   "late_increase_events": [
+    {
+     "date": "2026-09-04",
+     "d": 4,
+     "oi_up": 905,
+     "front_chg": -1253,
+     "next_chg": 2158,
+     "next_1to3_front": -82566,
+     "next_1to3_sum": 14723,
+     "reversed": false
+    },
+    {
+     "date": "2026-09-07",
+     "d": 3,
+     "oi_up": 12175,
+     "front_chg": -12540,
+     "next_chg": 24715,
+     "next_1to3_front": -70026,
+     "next_1to3_sum": 2548,
+     "reversed": false
+    }
+   ]
+  }
+ ],
+ "note": "표본: 다음 금융에 남아 있는 계약만 사용. 만기 구간 통계는 표본이 작으니 '몇 번 중 몇 번'으로만 쓴다."
+}

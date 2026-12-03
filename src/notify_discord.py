@@ -27,9 +27,14 @@ def main():
     path = os.path.join(ROOT, "reports", "latest.json")
     r = json.load(open(path, encoding="utf-8"))
 
-    fields = [{"name": n["label"], "value": n["value"], "inline": True} for n in r.get("numbers", [])][:12]
+    fields = [{"name": n["label"], "value": n["value"], "inline": True} for n in r.get("numbers", [])][:9]
     line = lambda t: t["title"] if isinstance(t, dict) else t
-    if r.get("interpretation"):
+    if r.get("insight"):
+        fields.insert(0, {"name": "오늘의 핵심", "value": (r["insight"] + (f"\n핵심 질문 · {r['key_question']}" if r.get("key_question") else ""))[:1024], "inline": False})
+    for key, name in (("axis1", "시나리오 · 계약은 어디로 (축 1)"), ("axis2", "시나리오 · 거래의 성격 (축 2)")):
+        if r.get(key):
+            fields.append({"name": name, "value": "\n".join(f"• {x['title']} — {x.get('judgement', '')}" for x in r[key])[:1024], "inline": False})
+    if not r.get("axis1") and r.get("interpretation"):
         fields.append({"name": "해석 (추정)", "value": "\n".join(f"• {line(t)}" for t in r["interpretation"])[:1024], "inline": False})
     if r.get("watch"):
         fields.append({"name": "내일 볼 것", "value": "\n".join(f"• {line(t)}" for t in r["watch"])[:1024], "inline": False})

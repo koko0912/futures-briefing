@@ -18,7 +18,7 @@
 - 그래서 미결제약정도 최근월+다음 월물 합계(data/latest.json 의 oi_total)를 기본으로 쓴다. 최근월만 보면 롤오버 때 감소가 "정리"처럼 보인다. 최근월·다음 월물 각각의 증감은 옮기기 판단에 쓴다.
 
 ## 시나리오 만드는 법
-최종 시나리오는 08_scenario_guide.md 를 따른다. 아래 갈래 목록(analyze.py 의 scenario_candidates)은 '오늘 판 진단'의 재료로만 쓴다.
+최종 시나리오는 08_scenario_guide.md (v2, 두 축)를 따른다. analyze.py 는 이제 axis1_candidates(근거 묶음 g 포함), stats(z), expiry_compare(지난 만기 같은 시점)를 준다. 아래 표는 v1 기록으로 남겨 둔다.
 
 ### 오늘 판 진단 재료 (analyze.py)
 재료
