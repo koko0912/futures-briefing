@@ -240,7 +240,7 @@ def main():
     scen_html = "".join(
         f'<div class="ins"><b>{chr(65 + i)}. {esc(x["title"])}{(" <span class=lk>가능성 " + esc(x["likelihood"]) + "</span>") if x.get("likelihood") else ""}</b>'
         f'<div class="ev">근거 · {esc(x.get("evidence", ""))}</div>{("<div>" + esc(x["reason"]) + "</div>") if x.get("reason") else ""}'
-        f'<div class="ok">확인 신호 → {esc(x.get("if_right", ""))}</div><div class="ng">아니라면 → {esc(x.get("if_wrong", ""))}</div></div>'
+        f'<div class="ok">확인 신호 → {esc(x.get("if_right", ""))}</div><div class="ng">무효화 → {esc(x.get("if_wrong", ""))}</div></div>'
         for i, x in enumerate(scen))
     yc = rep.get("yesterday_check")
     yc_html = f'<div class="box"><b>어제 시나리오 점검</b><br>{esc(yc)}</div>' if yc else ""
