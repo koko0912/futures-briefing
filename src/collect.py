@@ -4,6 +4,7 @@ usage: python src/collect.py morning    # ~07:30 KST, after the night session cl
        python src/collect.py intraday   # 14:00 / 14:45 / 15:20 KST snapshots
        python src/collect.py close      # ~15:50 KST, right after the day session (provisional)
        python src/collect.py final      # ~18:30 KST, re-collect final numbers for the correction check
+       python src/collect.py past       # one-off: daily rows of expired quarterly contracts -> data/history_past/
 """
 import csv
 import json
@@ -45,8 +46,41 @@ def running_today(code):
     return rows[0] if rows else None
 
 
+def collect_past():
+    """Expired quarterly contracts (2018-2026) for base-rate statistics."""
+    out, today = {}, datetime.now(KST).date()
+    for y in range(2018, today.year + 1):
+        for mth in (3, 6, 9, 12):
+            if contracts.expiry(y, mth) >= today:
+                continue
+            code = contracts.code_for(y, mth)
+            try:
+                rows = daum.days(code, max_pages=5)
+            except Exception as e:  # noqa: BLE001
+                out[code] = f"error: {e}"[:200]
+                continue
+            if not rows:
+                out[code] = 0
+                continue
+            path = os.path.join(ROOT, "history_past", f"{code}.csv")
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f)
+                w.writerow(COLS)
+                for d in reversed(rows):
+                    w.writerow([d["date"][:10], d["tradePrice"], d["accTradeVolume"], d["unsettledVolume"],
+                                d["foreignSettlement"], d["institutionSettlement"], d["privateSettlement"]])
+            out[code] = len(rows)
+    return out
+
+
 def main(mode):
     now = datetime.now(KST)
+    if mode == "past":
+        res = collect_past()
+        _w(os.path.join(ROOT, "runs", f"{now.date()}_past.json"), {"run_at_kst": now.isoformat(timespec="seconds"), "result": res})
+        print(json.dumps(res, indent=1))
+        return
     today = now.date()
     c = contracts.front_and_next(today)
     log = {"run_at_kst": now.isoformat(timespec="seconds"), "mode": mode, "contracts": c,
