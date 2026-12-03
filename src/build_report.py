@@ -83,6 +83,10 @@ def main():
         regular = {k: (total[k] - night[k]) if night.get(k) is not None else None for k in total}
     if total is None and regular and night and night.get("foreign") is not None:
         total = {k: (regular[k] + night[k]) if night.get(k) is not None else None for k in regular}
+    if regular is None and rep.get("regular_provisional"):
+        rp = rep["regular_provisional"]
+        regular = {"foreign": rp.get("외국인"), "inst": rp.get("기관"), "indiv": rp.get("개인")}
+        inv = {**inv, "status": "provisional", "timing": "정규장은 15:50 수집 당시 잠정치, 합계는 저녁 확정치(정규장 확정 + 야간)"}
     reg_label = "정규장 (15:50 잠정)" if inv["status"] == "provisional" else ("정규장 (확정, 합계−야간 계산)" if inv.get("regular") is None and regular else "정규장 (확정)")
     sp = rep.get("spot", {})
 
@@ -284,7 +288,7 @@ img {{ width: 100%; margin: 3px 0; max-height: 62mm; object-fit: contain; }} .bo
 <p><b>베이시스</b> 선물 − 현물. <b>차익거래</b> 둘의 가격 차이를 노려 한쪽을 사고 다른 쪽을 파는 거래.</p>
 <p><b>z</b> 오늘 값이 과거 평균에서 표준편차 몇 배 떨어졌는지. |z|&lt;0.5 평소, 1.5 이상 이례적.</p>
 <p><b>명목금액</b> 계약 × 지수 × 25만원. 실제 필요한 돈(증거금)과 달라요.</p>
-<p><b>출처</b> 다음 금융 공개 API(KRX 집계), 마감 시황 기사, 링크 글 작성자 집계(표시함). 해석은 Claude의 추정이며 투자 조언이 아니에요.</p>
+<p><b>출처</b> 다음 금융 공개 API(KRX 집계), 마감 시황 기사. 해석은 Claude의 추정이며 투자 조언이 아니에요.</p>
 </div>
 </body></html>"""
     from weasyprint import HTML
