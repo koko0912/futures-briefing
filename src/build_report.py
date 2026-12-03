@@ -240,10 +240,12 @@ def main():
     scen_html = "".join(
         f'<div class="ins"><b>{chr(65 + i)}. {esc(x["title"])}{(" <span class=lk>가능성 " + esc(x["likelihood"]) + "</span>") if x.get("likelihood") else ""}</b>'
         f'<div class="ev">근거 · {esc(x.get("evidence", ""))}</div>{("<div>" + esc(x["reason"]) + "</div>") if x.get("reason") else ""}'
-        f'<div class="ok">맞다면 → {esc(x.get("if_right", ""))}</div><div class="ng">아니라면 → {esc(x.get("if_wrong", ""))}</div></div>'
+        f'<div class="ok">확인 신호 → {esc(x.get("if_right", ""))}</div><div class="ng">아니라면 → {esc(x.get("if_wrong", ""))}</div></div>'
         for i, x in enumerate(scen))
     yc = rep.get("yesterday_check")
     yc_html = f'<div class="box"><b>어제 시나리오 점검</b><br>{esc(yc)}</div>' if yc else ""
+    rg = rep.get("regime")
+    rg_html = f'<div class="box"><b>오늘의 국면</b><br>{esc(rg)}</div>' if rg else ""
     intraday_html = ""
     it = (an.get("intraday") or {}).get("points") if an else None
     if it:
@@ -317,6 +319,7 @@ ul {{ margin: 0; padding-left: 1.2em; }} .lk {{ font-weight: 400; font-size: 8.5
 </div><div class="sec"><h2>⑧ 오늘의 시나리오</h2>
 <p class="what">미결제약정의 양과 증감을 중심으로, 오늘 숫자로 설명할 수 있는 갈래를 2~3개 세웠어요. 하나로 확정하지 않고, 내일 어떤 숫자가 나오면 어느 쪽이 맞는지 같이 적었어요.</p>
 {yc_html}
+{rg_html}
 {scen_html}
 </div><div class="sec"><h2>⑨ 시장 맥락</h2>
 <p class="what">선물 숫자 밖에서 오늘 함께 볼 만한 사실이에요.</p>
