@@ -23,82 +23,148 @@
   "oi": 161679,
   "oi_change": 1867
  },
+ "oi_total": {
+  "oi": 172880,
+  "change": 2286,
+  "down_streak": 0,
+  "cycle_peak": 188513,
+  "cycle_peak_date": "2026-11-26",
+  "from_cycle_peak": -15633,
+  "recent_run_up": {
+   "from": "2026-11-13",
+   "to": "2026-11-26",
+   "size": 28135
+  },
+  "from_recent_peak": -15633,
+  "note": "최근월+다음 월물 합계. 투자자별 순매수(전 월물 합계)와 같은 범위. 계약마다 사는 쪽·파는 쪽이 짝이라 방향은 알려주지 않음"
+ },
  "investors_total": {
-  "foreign": -11,
-  "inst": 214,
-  "indiv": -131,
-  "note": "정규장 + 당일 아침 끝난 야간 합계 (KRX T+1 기준)"
+  "foreign": 1070,
+  "inst": -672,
+  "indiv": -336,
+  "note": "코스피200 선물 전 월물 합계, 정규장 + 당일 아침 끝난 야간 (KRX T+1). 순매수는 그 주체의 (산 계약 − 판 계약) 변화이며 보유 잔고가 아님"
  },
  "investors_night": null,
  "investors_regular": null,
  "night_label": null,
- "reading": "신규 포지션 유입(주체 불명확)",
- "reading_notes": [
-  "외국인 −11계약은 보합권(±1,000 미만)",
-  "야간분이 분리되지 않아 정규장+야간 합계로 판정했어요"
- ],
+ "flat_flags": {
+  "foreign": false,
+  "inst": true,
+  "indiv": true
+ },
  "scale": {
   "night_flat": 300,
   "regular_flat": 1000,
-  "foreign_z20": -0.3
+  "oi_flat": 1000,
+  "foreign_z20": 0.0
  },
+ "features": {
+  "oi_total": 172880,
+  "oi_total_change": 2286,
+  "front_change": 1867,
+  "next_change": 419,
+  "down_streak": 0,
+  "streak_before": 4,
+  "oi_from_recent_peak": -15633,
+  "run_up": {
+   "from": "2026-11-13",
+   "to": "2026-11-26",
+   "size": 28135
+  },
+  "price_pct": 3.39,
+  "volume": 110136,
+  "volume_change": 4423,
+  "days_left": 5,
+  "foreign": 1070,
+  "counter": "기관(−672)",
+  "flows_all_flat": false
+ },
+ "scenario_candidates": [
+  {
+   "id": "U1",
+   "score": 4,
+   "title": "가격이 움직인 방향으로 새 계약이 붙었다",
+   "why": [
+    "전체 계약 +2,286",
+    "선물 가격 +3.39%"
+   ],
+   "if_right": "내일도 가격이 같은 방향으로 가면서 계약이 더 늘어요.",
+   "if_wrong": "내일 가격이 되돌리면서 계약이 다시 줄면, 오늘 늘어난 계약은 짧게 사고판 거래였을 가능성이 커요."
+  },
+  {
+   "id": "U4",
+   "score": 3,
+   "title": "며칠간의 정리 흐름이 멈췄다",
+   "why": [
+    "직전 4일 연속 감소 뒤 첫 증가",
+    "전체 계약 +2,286"
+   ],
+   "if_right": "내일도 계약이 늘면 정리 국면이 끝난 쪽으로 볼 수 있어요.",
+   "if_wrong": "내일 다시 줄면 오늘 증가는 하루짜리였을 가능성이 커요."
+  },
+  {
+   "id": "U3",
+   "score": 2,
+   "title": "다음 월물로 옮기기 시작했다",
+   "why": [
+    "다음 월물 계약 +419 (전체 증가분의 18%)",
+    "만기까지 5거래일"
+   ],
+   "if_right": "최근월물은 줄고 다음 월물이 늘어나는 날이 이어져요.",
+   "if_wrong": "최근월물이 계속 늘면, 옮기기보다 최근월물에서 새 계약이 생기는 중이에요."
+  }
+ ],
  "cycle": {
   "since": "2026-09-10",
-  "foreign_cum": 30775,
-  "foreign_avg_cost": 797.42,
-  "price_vs_cost_pct": 7.72,
-  "oi_peak": 178903,
-  "oi_peak_date": "2026-11-26",
-  "oi_from_peak": -17224,
-  "oi_down_streak": 0
+  "foreign_net_cum": 31856,
+  "note": "직전 만기 다음 날부터 외국인 순매수 합. 그 기간 외국인 (산 계약 − 판 계약)의 변화량이며 보유 잔고가 아님"
  },
  "flow": {
-  "foreign_5d": -11974,
-  "foreign_20d": 14422
+  "foreign_5d": -10893,
+  "foreign_20d": 15503
  },
  "rollover": {
   "next_oi": 11201,
   "next_oi_change": 419,
-  "next_oi_5d_change": 1591,
   "next_to_front_ratio_pct": 6.93
  },
  "intraday": null,
  "recent": [
   {
    "date": "2026-11-26",
-   "chg": 2.0,
-   "oi_chg": 2135,
+   "price_chg": 2.0,
+   "oi_total_chg": 2699,
    "foreign_total": 1878
   },
   {
    "date": "2026-11-27",
-   "chg": 30.4,
-   "oi_chg": -1324,
+   "price_chg": 30.4,
+   "oi_total_chg": -1300,
    "foreign_total": -5802
   },
   {
    "date": "2026-11-30",
-   "chg": 51.05,
-   "oi_chg": -8227,
+   "price_chg": 51.05,
+   "oi_total_chg": -7968,
    "foreign_total": -6671
   },
   {
    "date": "2026-12-01",
-   "chg": 12.3,
-   "oi_chg": -4730,
+   "price_chg": 12.3,
+   "oi_total_chg": -4343,
    "foreign_total": 171
   },
   {
    "date": "2026-12-02",
-   "chg": 10.3,
-   "oi_chg": -4810,
+   "price_chg": 10.3,
+   "oi_total_chg": -4308,
    "foreign_total": 339
   },
   {
    "date": "2026-12-03",
-   "chg": 28.2,
-   "oi_chg": 1867,
-   "foreign_total": -11
+   "price_chg": 28.2,
+   "oi_total_chg": 2286,
+   "foreign_total": 1070
   }
  ]
 }

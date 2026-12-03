@@ -12,9 +12,9 @@
  "lowerLimit": 764.35,
  "accTradeVolume": 110136,
  "accTradePrice": 23415815200000.0,
- "foreignSettlement": -11,
- "institutionSettlement": 214,
- "privateSettlement": -131,
+ "foreignSettlement": 1070,
+ "institutionSettlement": -672,
+ "privateSettlement": -336,
  "kospi200": {
   "tradePrice": 857.73,
   "change": "RISE",
