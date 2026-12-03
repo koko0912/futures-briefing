@@ -63,22 +63,6 @@ arrow = lambda v: "▲" if v > 0 else "▼" if v < 0 else ""
 esc = lambda s: html.escape(str(s))
 
 
-def avg_cost_series(rows):
-    pos, cost, out = 0, 0.0, []
-    for r in rows:
-        f, p = r["foreign"], r["close"]
-        if (pos >= 0 and f > 0) or (pos <= 0 and f < 0):
-            cost = (cost * abs(pos) + p * abs(f)) / (abs(pos) + abs(f))
-            pos += f
-        else:
-            n = pos + f
-            if (pos > 0 > n) or (pos < 0 < n):
-                cost = p
-            pos = n
-        out.append((pos, cost))
-    return out
-
-
 def main():
     rep = json.load(open(D("reports", "latest.json"), encoding="utf-8"))
     day = date.fromisoformat(rep["date"])
@@ -104,8 +88,26 @@ def main():
     flows = [{"inv": k, "night": night[k] if night else None, "regular": (tot[k] - night[k]) if night else None, "total": tot[k]} for k in tot]
 
     # ---- metrics ----
-    ac = avg_cost_series(cyc)
-    cum, avg = ac[-1][0], ac[-1][1]
+    an = D("data", "latest.json")
+    an = json.load(open(an, encoding="utf-8")) if os.path.exists(an) else {}
+    if an.get("date") != rep["date"]:
+        an = {}
+    noi = {r["date"]: r["oi"] for r in nxt}
+    for r in front:
+        r["oi_total"] = r["oi"] + noi.get(r["date"], 0)
+    cum_series, run = [], 0
+    for r in cyc:
+        run += r["foreign"]
+        cum_series.append(run)
+    cum = cum_series[-1]
+    tot_chg = last["oi_total"] - prev["oi_total"]
+    tot_streak = 0
+    for a_, b_ in zip(reversed(front[:-1]), reversed(front[1:])):
+        if b_["oi_total"] < a_["oi_total"]:
+            tot_streak += 1
+        else:
+            break
+    tot_peak = max(cyc, key=lambda r: r["oi_total"])
     streak = 0
     for a, b in zip(reversed(front[:-1]), reversed(front[1:])):
         if b["oi"] < a["oi"]:
@@ -155,10 +157,12 @@ def main():
         charts["flow"] = png(fig)
 
     fig, ax = plt.subplots(figsize=(7.2, 2.4))
-    ax.plot([r["t"] for r in cyc], [r["oi"] for r in cyc], color=C1, lw=2)
-    for r_, lab in [(peak, "최고"), (last, "오늘")]:
-        ax.scatter([r_["t"]], [r_["oi"]], color=C1, zorder=3)
-        ax.annotate(f"{lab} {int_(r_['oi'])}", (r_["t"], r_["oi"]), textcoords="offset points", xytext=(0, 8), ha="center", fontsize=9, fontweight="bold")
+    ax.plot([r["t"] for r in cyc], [r["oi_total"] for r in cyc], color=C1, lw=2, label="전체 (최근월+다음 월물)")
+    ax.plot([r["t"] for r in cyc], [r["oi"] for r in cyc], color=MUTED, lw=1.2, ls="--", label="최근월물만")
+    for r_, lab in [(tot_peak, "최고"), (last, "오늘")]:
+        ax.scatter([r_["t"]], [r_["oi_total"]], color=C1, zorder=3)
+        ax.annotate(f"{lab} {int_(r_['oi_total'])}", (r_["t"], r_["oi_total"]), textcoords="offset points", xytext=(0, 8), ha="center", fontsize=9, fontweight="bold")
+    ax.legend(frameon=False, fontsize=8.5, loc="upper left")
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%-m/%-d")); ax.set_ylabel("계약", color=MUTED)
     charts["oi"] = png(fig)
@@ -175,11 +179,10 @@ def main():
 
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(7.2, 4.0), sharex=True, gridspec_kw={"height_ratios": [1.4, 1]})
     ts = [r["t"] for r in cyc]
-    a1.plot(ts, [r["close"] for r in cyc], color=C1, lw=2, label="선물 가격")
-    a1.plot(ts, [x[1] for x in ac], color=C2, lw=2, ls="--", label="외국인 추정 평균 매수가")
-    a1.legend(frameon=False, fontsize=9, loc="upper right"); a1.set_title("선물 가격 vs 외국인 추정 평균 매수가", loc="left", fontsize=10, fontweight="bold")
-    a2.bar(ts, [x[0] for x in ac], color=C3, width=0.8)
-    a2.axhline(0, color=MUTED, lw=1); a2.set_title("외국인 누적 순매수 (계약)", loc="left", fontsize=10, fontweight="bold")
+    a1.plot(ts, [r["close"] for r in cyc], color=C1, lw=2)
+    a1.set_title("선물 가격 (최근월물)", loc="left", fontsize=10, fontweight="bold")
+    a2.bar(ts, cum_series, color=C3, width=0.8)
+    a2.axhline(0, color=MUTED, lw=1); a2.set_title("외국인 순매수 누적 (계약, 지난 만기 이후 변화량)", loc="left", fontsize=10, fontweight="bold")
     a2.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:+,.0f}"))
     a2.xaxis.set_major_formatter(mdates.DateFormatter("%-m/%-d"))
     charts["cum"] = png(fig)
@@ -196,8 +199,8 @@ def main():
         card("코스피200 선물 종가 (최근월물)", f"{last['close']:,.2f}", f"전일 대비 {arrow(chg)}{abs(chg):,.2f} ({pct(chg_pct)})", "코스피200 지수의 '미래 가격'에 거는 계약의 오늘 마지막 가격이에요."),
         card("외국인 선물 순매수 (낮)" if night else "외국인 선물 순매수 (합계)", sgn(fr["regular"]) if night else sgn(fr["total"]),
              f"밤 {sgn(fr['night'])} · 합계 {sgn(fr['total'])}" if night else "정규장+직전 야간 합계", "+는 산 계약이 더 많다는 뜻, −는 판 계약이 더 많다는 뜻이에요."),
-        card("미결제약정", int_(last["oi"]), f"전일 대비 {sgn(last['oi'] - prev['oi'])}" + (f" · {streak}일 연속 감소" if streak else ""), "아직 정리되지 않고 남아 있는 계약 수예요. 늘면 새 베팅, 줄면 정리예요."),
-        card(f"외국인 사이클 누적 ({c['prev_expiry'][5:].replace('-', '/')} 이후)", sgn(cum), f"추정 평균 매수가 {avg:,.2f} · 현재가 {(last['close'] / avg - 1) * 100:+.1f}%", "지난 만기 이후 외국인이 산 계약에서 판 계약을 뺀 합이에요."),
+        card("전체 미결제약정 (최근월+다음 월물)", int_(last["oi_total"]), f"전일 대비 {sgn(tot_chg)}" + (f" · {tot_streak}일 연속 감소" if tot_streak else ""), "아직 정리되지 않은 계약 수예요. 계약마다 사는 쪽과 파는 쪽이 짝이라, 늘면 판이 커진 것이고 줄면 판이 작아진 거예요. 방향은 알려주지 않아요."),
+        card(f"외국인 순매수 누적 ({c['prev_expiry'][5:].replace('-', '/')} 이후)", sgn(cum), "그 기간 산 계약 − 판 계약의 합", "외국인이 지금 몇 계약을 들고 있는지(잔고)는 공개되지 않아요. 이 숫자는 그동안의 변화량이에요."),
     ])
 
     price_rows = [("코스피200 선물 (최근월물)", f"{last['close']:,.2f} pt", f"{arrow(chg)}{abs(chg):,.2f} ({pct(chg_pct)})")]
@@ -231,19 +234,16 @@ def main():
     watch = "".join(f'<div class="ins"><b>{esc(i["title"])}</b>{esc(i["text"])}</div>' if isinstance(i, dict) else f'<div class="ins">{esc(i)}</div>' for i in rep.get("watch", []))
     img = lambda k, alt: f'<img src="{charts[k]}" alt="{esc(alt)}">' if k in charts else ""
 
-    # ---- automatic rule reading + intraday snapshots (data/latest.json from analyze.py) ----
-    an = D("data", "latest.json")
-    an = json.load(open(an, encoding="utf-8")) if os.path.exists(an) else {}
-    if an.get("date") != rep["date"]:
-        an = {}
-    rule_html = ""
-    if an:
-        notes = "".join(f"<li>{n}</li>" for n in an.get("reading_notes", []))
-        exp = (f"<p><b>만기 {an['days_to_expiry']}거래일 전</b>이라 최근월물 미결제약정 감소는 방향 신호보다 만기 정리로 봐요. "
-               f"다음 월물 비율({an['rollover']['next_to_front_ratio_pct']:.1f}%)이 더 중요한 숫자예요.</p>") if an.get("expiry_week") else ""
-        rule_html = (f"<div class='box'><b>규칙 기반 자동 판정: {an['reading']}</b>"
-                     f"{f'<ul>{notes}</ul>' if notes else ''}{exp}"
-                     f"<p class='note'>야간 ±{an['scale']['night_flat']}계약, 정규장 ±{an['scale']['regular_flat']:,}계약 미만은 '보합권'으로 보고 방향을 읽지 않아요.</p></div>")
+    # ---- scenarios (written by the Claude task; falls back to analyze.py candidates) ----
+    scen = rep.get("scenarios") or [{"title": x["title"], "likelihood": "", "evidence": " · ".join(x["why"]),
+                                     "if_right": x["if_right"], "if_wrong": x["if_wrong"]} for x in an.get("scenario_candidates", [])]
+    scen_html = "".join(
+        f'<div class="ins"><b>{chr(65 + i)}. {esc(x["title"])}{(" <span class=lk>가능성 " + esc(x["likelihood"]) + "</span>") if x.get("likelihood") else ""}</b>'
+        f'<div class="ev">근거 · {esc(x.get("evidence", ""))}</div>{("<div>" + esc(x["reason"]) + "</div>") if x.get("reason") else ""}'
+        f'<div class="ok">맞다면 → {esc(x.get("if_right", ""))}</div><div class="ng">아니라면 → {esc(x.get("if_wrong", ""))}</div></div>'
+        for i, x in enumerate(scen))
+    yc = rep.get("yesterday_check")
+    yc_html = f'<div class="box"><b>어제 시나리오 점검</b><br>{esc(yc)}</div>' if yc else ""
     intraday_html = ""
     it = (an.get("intraday") or {}).get("points") if an else None
     if it:
@@ -272,11 +272,12 @@ table {{ width: 100%; border-collapse: collapse; font-size: 9.5pt; }} td, th {{ 
 td:first-child, th:first-child {{ text-align: left; }} th {{ color: #5f6368; font-weight: 600; font-size: 8.5pt; }}
 img {{ width: 100%; margin: 4px 0; }} .box {{ background: #f8f9fa; border-left: 3px solid #2f6fdb; padding: 8px 12px; margin: 6px 0; }}
 .note {{ font-size: 8.5pt; color: #5f6368; }} .ins {{ border: 1px solid #dadce0; border-radius: 8px; padding: 8px 12px; margin: 6px 0; }} .ins b {{ display: block; }}
-ul {{ margin: 0; padding-left: 1.2em; }} dt {{ font-weight: 700; margin-top: 6px; }} dd {{ margin: 0 0 0 0; color: #5f6368; }}
+ul {{ margin: 0; padding-left: 1.2em; }} .lk {{ font-weight: 400; font-size: 8.5pt; color: #e8710a; margin-left: 6px; }}
+.ev {{ color: #5f6368; font-size: 9pt; margin: 2px 0; }} .ok {{ color: #1e8e3e; font-size: 9.5pt; }} .ng {{ color: #d93025; font-size: 9.5pt; }} dt {{ font-weight: 700; margin-top: 6px; }} dd {{ margin: 0 0 0 0; color: #5f6368; }}
 .sec {{ break-inside: avoid; }} .part {{ break-after: avoid; }} img {{ max-height: 70mm; object-fit: contain; }}
 </style></head><body>
 <h1>코스피200 선물 데일리 브리핑{tag}</h1>
-<div class="date">{rep['date']} 장 마감 기준 · 1부는 확인된 숫자, 2부는 그 숫자에서 읽어낸 해석이에요.</div>
+<div class="date">{rep['date']} 장 마감 기준 · 1부는 확인된 숫자, 2부는 그 숫자로 세운 시나리오예요.</div>
 <div class="lead">{esc(rep.get('headline', ''))}</div>
 <div class="cards">{cards}</div>
 
@@ -291,10 +292,11 @@ ul {{ margin: 0; padding-left: 1.2em; }} dt {{ font-weight: 700; margin-top: 6px
 <table>{flow_head}{flow_tbl}</table>
 <p class="note">단위: 계약. 출처: 다음 금융(합계, KRX와 일치 확인){', 야간분은 장 시작 전 스냅샷 또는 KRX' if night else ''}. 선물 1계약 = 지수 × 25만원 (오늘 기준 약 {last['close'] * 250000 / 1e8:.1f}억원).</p>
 
-</div><div class="sec"><h2>③ 미결제약정 — 베팅이 늘고 있나, 정리되고 있나</h2>
-<p class="what">미결제약정은 아직 끝나지 않은 계약 수예요. 선이 오르면 새로 들어온 베팅이 많은 것이고, 내려가면 기존 베팅을 정리하는 쪽이 많은 거예요.</p>
+</div><div class="sec"><h2>③ 미결제약정 — 판이 커졌나, 작아졌나</h2>
+<p class="what">미결제약정은 아직 끝나지 않은 계약 수예요. 계약 하나에는 사는 쪽과 파는 쪽이 늘 한 명씩 있어요. 그래서 이 숫자는 '판이 커졌나, 작아졌나'만 알려주고, 누가 어느 쪽에 섰는지는 알려주지 않아요.</p>
 {img('oi', '미결제약정 추이')}
-<div class="box">오늘 미결제약정은 <b>{int_(last['oi'])}계약</b>으로 전일보다 <b>{sgn(last['oi'] - prev['oi'])}</b>계약 변했어요{f', <b>{streak}일 연속 감소</b>예요' if streak > 1 else ''}. 이번 사이클 최고치는 {peak['date'][5:].replace('-', '/')}의 {int_(peak['oi'])}계약이고, 오늘은 그보다 <b>{int_(abs(last['oi'] - peak['oi']))}계약</b> {'적어요' if last['oi'] <= peak['oi'] else '많아요'}.</div>
+<div class="box">전체 미결제약정(최근월+다음 월물)은 <b>{int_(last['oi_total'])}계약</b>으로 전일보다 <b>{sgn(tot_chg)}</b>계약 변했어요{f', <b>{tot_streak}일 연속 감소</b>예요' if tot_streak > 1 else ''}. 최근월물만 보면 {int_(last['oi'])}계약({sgn(last['oi'] - prev['oi'])}), 다음 월물은 {int_(last['oi_total'] - last['oi'])}계약이에요. 이번 사이클 최고치는 {tot_peak['date'][5:].replace('-', '/')}의 {int_(tot_peak['oi_total'])}계약이고, 오늘은 그보다 <b>{int_(abs(last['oi_total'] - tot_peak['oi_total']))}계약</b> {'적어요' if last['oi_total'] <= tot_peak['oi_total'] else '많아요'}.</div>
+<p class="note">②의 투자자별 순매수가 모든 월물 합계라서, 미결제약정도 두 월물을 합쳐서 봐요.</p>
 
 </div><div class="sec"><h2>④ 현물 시장 — 주식시장 자체는 어땠나</h2>
 <p class="what">선물이 아닌 실제 주식(현물) 시장의 결과예요. 기사 기준 잠정치라 최종치와 조금 다를 수 있어요.</p>
@@ -305,20 +307,22 @@ ul {{ margin: 0; padding-left: 1.2em; }} dt {{ font-weight: 700; margin-top: 6px
 {img('roll', '롤오버 비교')}
 <div class="box">최근월물({c['front']['label']}) 만기는 <b>{c['front']['expiry']}</b>이고 오늘 이후 <b>{days_left}거래일</b> 남았어요. 다음 월물({c['next']['label']}) 미결제약정은 <b>{int_(nxt[-1]['oi'])}계약</b> (전일 대비 {sgn(nxt_chg)})으로 최근월물의 <b>{roll_pct:.2f}%</b> 수준이에요.{f' 지난 만기 같은 시점에는 {int_(prev_same)}계약이었어요.' if prev_same else ''}</div>
 
-</div><div class="sec"><h2>⑥ 이번 사이클 외국인 누적 — 얼마나 쌓았고, 지금 이익인가</h2>
-<p class="what">위는 선물 가격(실선)과 외국인의 추정 평균 매수가(점선)예요. 실선이 점선보다 위면 외국인은 계산상 이익이에요. 아래 막대는 지난 만기 이후 외국인의 누적 순매수예요.</p>
-{img('cum', '가격과 평균 매수가, 누적 순매수')}
-<div class="box">외국인은 지난 만기 이후 <b>{sgn(cum)}계약</b>을 순매수했어요. 추정 평균 매수가는 <b>{avg:,.2f}</b>이고 현재가와 차이는 <b>{last['close'] - avg:+,.2f}pt</b>예요. 최근 5일 합은 <b>{sgn(sum(fls[-5:]))}</b>계약, 20일 합은 <b>{sgn(sum(fls[-20:]))}</b>계약이에요. 오늘 외국인 거래 규모는 평소 대비 {z:+.2f}로 {'평소보다 뚜렷이 컸어요(±1.5 이상)' if abs(z) >= 1.5 else '평소 범위 안이에요(±1.5 미만)'}.</div>
-<p class="note">추정 평균 매수가는 매일 종가에 샀다고 가정한 근사치예요. 같은 방향으로 늘릴 때만 평균을 다시 계산하고, 이전 월물에서 넘어온 포지션은 넣지 않았어요.</p>
+</div><div class="sec"><h2>⑥ 이번 사이클 외국인 순매수 흐름</h2>
+<p class="what">위는 선물 가격, 아래는 지난 만기 다음 날부터 외국인 순매수를 날마다 더한 값이에요. 언제부터 산 계약이 더 많았고 어디서 꺾였는지 흐름을 보는 용도예요.</p>
+{img('cum', '선물 가격과 외국인 순매수 누적')}
+<div class="box">지난 만기 이후 외국인 순매수 합은 <b>{sgn(cum)}계약</b>이에요. 최근 5일 합은 <b>{sgn(sum(fls[-5:]))}</b>계약, 20일 합은 <b>{sgn(sum(fls[-20:]))}</b>계약이에요. 오늘 외국인 거래 규모는 평소 대비 {z:+.2f}로 {'평소보다 뚜렷이 컸어요(±1.5 이상)' if abs(z) >= 1.5 else '평소 범위 안이에요(±1.5 미만)'}.</div>
+<p class="note">순매수 누적은 그 기간 외국인의 '산 계약 − 판 계약' 변화량이에요. 거래소가 투자자별 보유 계약을 공개하지 않아서, 외국인이 지금 어느 쪽에 몇 계약을 들고 있는지는 알 수 없어요.</p>
 
-{intraday_html}
-</div><div class="part">2부 · 해석 (숫자에서 읽어낸 추정)</div>
-</div><div class="sec"><h2>⑧ 오늘의 해석</h2>
-<p class="what">1부 숫자를 근거로 한 추정이에요. 선물은 계약마다 사는 쪽과 파는 쪽이 같이 있어서, 숫자만으로 의도를 확정할 수는 없어요.</p>
-{rule_html}
+</div><div class="part">2부 · 해석 (숫자로 세운 시나리오)</div>
+</div><div class="sec"><h2>⑧ 오늘의 시나리오</h2>
+<p class="what">미결제약정의 양과 증감을 중심으로, 오늘 숫자로 설명할 수 있는 갈래를 2~3개 세웠어요. 하나로 확정하지 않고, 내일 어떤 숫자가 나오면 어느 쪽이 맞는지 같이 적었어요.</p>
+{yc_html}
+{scen_html}
+</div><div class="sec"><h2>⑨ 시장 맥락</h2>
+<p class="what">선물 숫자 밖에서 오늘 함께 볼 만한 사실이에요.</p>
 {interp}
-</div><div class="sec"><h2>⑨ 내일 볼 것</h2>
-<p class="what">매수·매도 추천이 아니라, 내일 어떤 숫자가 어떻게 나오면 무슨 뜻인지 정리했어요.</p>
+</div><div class="sec"><h2>⑩ 내일 확인할 숫자</h2>
+<p class="what">매수·매도 추천이 아니라, 내일 어떤 숫자가 나오면 어느 시나리오에 가까운지 정리했어요.</p>
 {watch}
 
 </div><div class="part">3부 · 용어 풀이</div>
@@ -326,12 +330,12 @@ ul {{ margin: 0; padding-left: 1.2em; }} dt {{ font-weight: 700; margin-top: 6px
 <dt>선물</dt><dd>미래의 정해진 날에 지금 정한 가격으로 사고팔기로 약속하는 계약이에요. 코스피200 선물은 코스피200 지수에 거는 계약이에요.</dd>
 <dt>계약</dt><dd>선물 거래 단위예요. 1계약 = 지수 × 25만원이에요.</dd>
 <dt>순매수 / 순매도</dt><dd>산 계약 수에서 판 계약 수를 뺀 값이에요. +면 순매수, −면 순매도예요.</dd>
-<dt>미결제약정</dt><dd>아직 정리되지 않고 남아 있는 계약 수예요. 늘면 새 베팅이 들어온 것, 줄면 기존 베팅을 정리한 거예요.</dd>
+<dt>미결제약정</dt><dd>아직 정리되지 않고 남아 있는 계약 수예요. 계약마다 사는 쪽과 파는 쪽이 짝이라, 늘면 판이 커진 것이고 줄면 판이 작아진 거예요. 방향은 알려주지 않아요.</dd>
 <dt>야간선물(야선) / 정규장(주선)</dt><dd>밤 18:00~다음 날 06:00 거래 / 낮 08:45~15:45 거래예요. 거래소는 야간 거래를 끝나는 날 날짜로 집계해요.</dd>
 <dt>베이시스</dt><dd>선물 가격 − 지수(현물). 플러스면 선물이 비싸고, 마이너스면 선물이 싸요.</dd>
 <dt>차익거래</dt><dd>선물과 현물 가격 차이를 이용해 한쪽을 사고 다른 쪽을 동시에 파는 거래예요. 방향이 아니라 차이를 노려요.</dd>
 <dt>만기 / 롤오버</dt><dd>만기는 계약이 끝나는 날(3·6·9·12월 둘째 목요일)이에요. 롤오버는 끝나는 계약을 정리하고 다음 월물로 옮기는 거예요.</dd>
-<dt>롱 / 숏</dt><dd>오를 쪽에 건 계약 / 내릴 쪽에 건 계약이에요.</dd>
+<dt>시나리오</dt><dd>오늘 숫자로 설명할 수 있는 여러 갈래예요. 다음 날 숫자로 어느 쪽에 가까웠는지 확인해요.</dd>
 <dt>사이클</dt><dd>지난 분기 만기 다음 날부터 이번 만기까지의 기간이에요.</dd>
 </dl>
 <p class="note" style="margin-top:14px">출처: 다음 금융 공개 API(선물 시세·투자자별·미결제), 한국거래소 집계 기준. 현물 수치는 마감 시황 기사 잠정치. 해석은 Claude가 쓴 추정이며 투자 조언이 아니에요.</p>
