@@ -1,5 +1,5 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "contracts": {
   "front": {
    "code": "KR4A016C0004",
@@ -13,79 +13,57 @@
   },
   "prev_expiry": "2026-09-10"
  },
- "days_to_expiry": 6,
- "expiry_week": false,
+ "days_to_expiry": 5,
+ "expiry_week": true,
  "front": {
-  "close": 830.8,
-  "change": 10.3,
-  "change_pct": 1.26,
-  "volume": 105713,
-  "oi": 159812,
-  "oi_change": -4810
+  "close": 859.0,
+  "change": 28.2,
+  "change_pct": 3.39,
+  "volume": 110136,
+  "oi": 161679,
+  "oi_change": 1867
  },
  "investors_total": {
-  "foreign": 339,
-  "inst": 38,
-  "indiv": -420,
+  "foreign": -11,
+  "inst": 214,
+  "indiv": -131,
   "note": "정규장 + 당일 아침 끝난 야간 합계 (KRX T+1 기준)"
  },
  "investors_night": null,
  "investors_regular": null,
  "night_label": null,
- "reading": "포지션 정리(주체 불명확)",
+ "reading": "신규 포지션 유입(주체 불명확)",
  "reading_notes": [
-  "외국인 +339계약은 보합권(±1,000 미만)",
+  "외국인 −11계약은 보합권(±1,000 미만)",
   "야간분이 분리되지 않아 정규장+야간 합계로 판정했어요"
  ],
  "scale": {
   "night_flat": 300,
   "regular_flat": 1000,
-  "foreign_z20": -0.17
+  "foreign_z20": -0.3
  },
  "cycle": {
   "since": "2026-09-10",
-  "foreign_cum": 30786,
+  "foreign_cum": 30775,
   "foreign_avg_cost": 797.42,
-  "price_vs_cost_pct": 4.19,
+  "price_vs_cost_pct": 7.72,
   "oi_peak": 178903,
   "oi_peak_date": "2026-11-26",
-  "oi_from_peak": -19091,
-  "oi_down_streak": 4
+  "oi_from_peak": -17224,
+  "oi_down_streak": 0
  },
  "flow": {
-  "foreign_5d": -10085,
-  "foreign_20d": 21263
+  "foreign_5d": -11974,
+  "foreign_20d": 14422
  },
  "rollover": {
-  "next_oi": 10782,
-  "next_oi_change": 502,
-  "next_oi_5d_change": 1736,
-  "next_to_front_ratio_pct": 6.75
+  "next_oi": 11201,
+  "next_oi_change": 419,
+  "next_oi_5d_change": 1591,
+  "next_to_front_ratio_pct": 6.93
  },
- "intraday": {
-  "points": [
-   {
-    "time": "20:19",
-    "price": 830.8,
-    "foreign_regular": null,
-    "foreign_total": 339,
-    "oi_change": -4810,
-    "kospi200": 831.29
-   }
-  ],
-  "after_last_point": {
-   "from": "20:19",
-   "foreign_change": 0,
-   "oi_change": 0
-  }
- },
+ "intraday": null,
  "recent": [
-  {
-   "date": "2026-11-25",
-   "chg": -53.35,
-   "oi_chg": 3555,
-   "foreign_total": 4245
-  },
   {
    "date": "2026-11-26",
    "chg": 2.0,
@@ -115,6 +93,12 @@
    "chg": 10.3,
    "oi_chg": -4810,
    "foreign_total": 339
+  },
+  {
+   "date": "2026-12-03",
+   "chg": 28.2,
+   "oi_chg": 1867,
+   "foreign_total": -11
   }
  ]
 }
