@@ -1,5 +1,5 @@
 {
- "run_at_kst": "2026-12-04T14:44:19+09:00",
+ "run_at_kst": "2026-12-04T15:21:45+09:00",
  "mode": "intraday",
  "contracts": {
   "front": {
@@ -16,5 +16,5 @@
  },
  "calendar_trading_day": true,
  "snapshot_baseDate": "2026-12-04",
- "intraday_points": 1
+ "intraday_points": 2
 }

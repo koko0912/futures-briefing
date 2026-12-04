@@ -11,6 +11,17 @@
    "volume": 147395,
    "oi": 159292,
    "kospi200": 814.71
+  },
+  {
+   "time": "15:21",
+   "baseDate": "2026-12-04",
+   "price": 816.65,
+   "foreign_total": 3735,
+   "inst_total": -4127,
+   "indiv_total": 417,
+   "volume": 166217,
+   "oi": 158460,
+   "kospi200": 815.24
   }
  ]
 }
