@@ -1,0 +1,460 @@
+{
+ "date": "2026-12-04",
+ "contracts": {
+  "front": {
+   "code": "KR4A016C0004",
+   "label": "2026-12",
+   "expiry": "2026-12-10"
+  },
+  "next": {
+   "code": "KR4A01730006",
+   "label": "2027-03",
+   "expiry": "2027-03-11"
+  },
+  "prev_expiry": "2026-09-10"
+ },
+ "days_to_expiry": 4,
+ "expiry_week": true,
+ "front": {
+  "close": 813.3,
+  "change": -45.7,
+  "change_pct": -5.32,
+  "volume": 179275,
+  "oi": 159723,
+  "oi_change": -1956
+ },
+ "oi_total": {
+  "oi": 171860,
+  "change": -1020,
+  "front_change": -1956,
+  "next_change": 936,
+  "down_streak": 1,
+  "cycle_peak": 188513,
+  "cycle_peak_date": "2026-11-26",
+  "from_cycle_peak": -16653,
+  "recent_run_up": {
+   "from": "2026-11-16",
+   "to": "2026-11-26",
+   "size": 24552
+  },
+  "from_recent_peak": -16653
+ },
+ "investors": {
+  "status": "provisional",
+  "timing": "정규장 잠정(15:50 무렵), 야간 미포함",
+  "raw_daum": {
+   "foreign": 7487,
+   "inst": -8408,
+   "indiv": 910
+  },
+  "regular": {
+   "foreign": 7487,
+   "inst": -8408,
+   "indiv": 910
+  },
+  "night": {
+   "foreign": 1070,
+   "inst": -672,
+   "indiv": -336,
+   "night_price": null,
+   "source": "07:30 아침 수집"
+  },
+  "total": {
+   "foreign": 8557,
+   "inst": -9080,
+   "indiv": 574
+  },
+  "night_flat_rule": "야간 ±300계약 미만은 작성자 경험상 보합권",
+  "others_note": "외국인·기관·개인 합이 0이 아닌 차이는 기타법인 등 빠진 주체 몫"
+ },
+ "investors_total": {
+  "foreign": 7487,
+  "inst": -8408,
+  "indiv": 910,
+  "note": "정규장 잠정(15:50 무렵), 야간 미포함"
+ },
+ "stats": {
+  "regime": "expiry_window",
+  "sample_range": [
+   "2026-03-12",
+   "2026-12-03"
+  ],
+  "foreign": {
+   "z": 2.16,
+   "n": 167,
+   "size": "이례적으로 큼"
+  },
+  "oi_total_chg": {
+   "z": -0.34,
+   "n": 164,
+   "size": "평소 범위"
+  },
+  "baseline_used": "normal",
+  "method": "오늘 값을 평상시 과거 일별 값(2026-03-12~, 167일)의 평균·표준편차와 비교한 z. |z|<0.5 평소 범위, 0.5~1.5 평소보다 큼, 1.5 이상 이례적 (만기 구간 표본이 20일 미만이라 평상시 기준을 씀)",
+  "group": {
+   "foreign": {
+    "n": 167,
+    "mean": 242.6,
+    "std": 3840.5,
+    "p10": -4632.4,
+    "p25": -1831.0,
+    "p50": 273.0,
+    "p75": 2591.0,
+    "p90": 5294.4
+   },
+   "inst": {
+    "n": 167,
+    "mean": -220.9,
+    "std": 3930.5,
+    "p10": -4877.2,
+    "p25": -2491.0,
+    "p50": -457.0,
+    "p75": 2130.0,
+    "p90": 4296.0
+   },
+   "indiv": {
+    "n": 167,
+    "mean": -18.4,
+    "std": 1075.9,
+    "p10": -1343.8,
+    "p25": -626.0,
+    "p50": 19.0,
+    "p75": 748.0,
+    "p90": 1218.0
+   },
+   "oi_total_chg": {
+    "n": 164,
+    "mean": 258.2,
+    "std": 3745.9,
+    "p10": -4849.5,
+    "p25": -2074.5,
+    "p50": 361.0,
+    "p75": 2689.8,
+    "p90": 4977.5
+   },
+   "price_pct": {
+    "n": 164,
+    "mean": 0.1,
+    "std": 4.1,
+    "p10": -5.8,
+    "p25": -2.9,
+    "p50": 0.4,
+    "p75": 2.5,
+    "p90": 5.1
+   },
+   "abs_price_pct": {
+    "n": 164,
+    "mean": 3.1,
+    "std": 2.7,
+    "p10": 0.4,
+    "p25": 1.1,
+    "p50": 2.6,
+    "p75": 4.5,
+    "p90": 6.5
+   }
+  }
+ },
+ "expiry_compare": {
+  "today": {
+   "d": 4,
+   "front_chg": -1956,
+   "next_chg": 936,
+   "total_chg": -1020,
+   "next_ratio_pct": 7.6
+  },
+  "same_point_past": [
+   {
+    "expiry": "2026-06-11",
+    "d": 4,
+    "date": "2026-06-05",
+    "oi_total_chg": -1156,
+    "oi_front_chg": -2684,
+    "oi_next_chg": 1528,
+    "next_ratio_pct": 8.3,
+    "foreign": 3160
+   },
+   {
+    "expiry": "2026-09-10",
+    "d": 4,
+    "date": "2026-09-04",
+    "oi_total_chg": 905,
+    "oi_front_chg": -1253,
+    "oi_next_chg": 2158,
+    "next_ratio_pct": 8.6,
+    "foreign": 7793
+   }
+  ],
+  "benchmarks_by_d": {
+   "1": {
+    "next_ratio_pct": [
+     156.8,
+     169.4
+    ],
+    "front_chg": [
+     -39055,
+     -35735
+    ],
+    "next_chg": [
+     43515,
+     35608
+    ]
+   },
+   "2": {
+    "next_ratio_pct": [
+     68.8,
+     73.9
+    ],
+    "front_chg": [
+     -39479,
+     -34291
+    ],
+    "next_chg": [
+     35277,
+     36966
+    ]
+   },
+   "3": {
+    "next_ratio_pct": [
+     29.4,
+     27.7
+    ],
+    "front_chg": [
+     -20527,
+     -12540
+    ],
+    "next_chg": [
+     31779,
+     24715
+    ]
+   },
+   "4": {
+    "next_ratio_pct": [
+     8.3,
+     8.6
+    ],
+    "front_chg": [
+     -2684,
+     -1253
+    ],
+    "next_chg": [
+     1528,
+     2158
+    ]
+   },
+   "5": {
+    "next_ratio_pct": [
+     7.3,
+     7.0
+    ],
+    "front_chg": [
+     -1723,
+     -2804
+    ],
+    "next_chg": [
+     1136,
+     1701
+    ]
+   },
+   "6": {
+    "next_ratio_pct": [
+     5.8
+    ],
+    "front_chg": [
+     -4236
+    ],
+    "next_chg": [
+     -46
+    ]
+   },
+   "7": {
+    "next_ratio_pct": [
+     6.6,
+     5.7
+    ],
+    "front_chg": [
+     -6809,
+     -1033
+    ],
+    "next_chg": [
+     276,
+     145
+    ]
+   }
+  },
+  "note": "비교 가능한 지난 만기 2번 (표본 작음, '몇 번 중 몇 번'으로만 쓴다)"
+ },
+ "features": {
+  "days_left": 4,
+  "regime": "expiry_window",
+  "price_pct": -5.32,
+  "oi_total": 171860,
+  "oi_total_chg": -1020,
+  "oi_front_chg": -1956,
+  "oi_next_chg": 936,
+  "oi_total_chg_z": -0.34,
+  "oi_size": "평소 범위",
+  "oi_down_streak": 1,
+  "oi_down_streak_before_today": 0,
+  "oi_from_cycle_peak": -16653,
+  "run_up": {
+   "from": "2026-11-16",
+   "to": "2026-11-26",
+   "size": 24552
+  },
+  "oi_from_recent_peak": -16653,
+  "next_to_front_ratio_pct": 7.6,
+  "volume": 179275,
+  "volume_chg": 69139,
+  "foreign_comparable": 8557,
+  "foreign_z": 2.16,
+  "foreign_size": "이례적으로 큼"
+ },
+ "axis1_candidates": [
+  {
+   "id": "P1",
+   "title": "이번 월물에서 정리하고 끝난다",
+   "support": [
+    {
+     "g": "front_oi",
+     "t": "12월물 미결제 −1,956"
+    },
+    {
+     "g": "history",
+     "t": "지난 만기 같은 시점 최근월 변화 −2,684, −1,253"
+    }
+   ],
+   "against": [],
+   "independent_support": 2,
+   "independent_against": 0
+  },
+  {
+   "id": "P2",
+   "title": "다음 월물로 옮긴다 (이월)",
+   "support": [
+    {
+     "g": "next_oi",
+     "t": "다음 월물 미결제 +936, 비율 7.6%"
+    },
+    {
+     "g": "history",
+     "t": "지난 만기들은 3거래일 전부터 다음 월물이 하루 2.5만~4.4만 계약씩 늘었음"
+    }
+   ],
+   "against": [
+    {
+     "g": "next_oi",
+     "t": "다음 월물 비율 7.6% (지난 만기 같은 시점 8.3, 8.6%)"
+    }
+   ],
+   "independent_support": 2,
+   "independent_against": 1
+  },
+  {
+   "id": "P3",
+   "title": "만기 직전 최근월물에 새로 생긴 계약이 이어진다",
+   "support": [],
+   "against": [
+    {
+     "g": "front_oi",
+     "t": "12월물 미결제 −1,956"
+    }
+   ],
+   "independent_support": 0,
+   "independent_against": 1
+  }
+ ],
+ "unknowns": [
+  "어느 주체가 새로 계약을 맺었는지, 정리했는지 (투자자별 미결제약정 비공개)",
+  "월물별 투자자 순매수 (무료 데이터는 전 월물 합계뿐)"
+ ],
+ "cycle": {
+  "since": "2026-09-10",
+  "foreign_net_cum": 39343,
+  "note": "직전 만기 다음 날부터 외국인 순매수 합(그 기간 산 계약 − 판 계약의 변화량, 보유 잔고 아님)"
+ },
+ "flow": {
+  "foreign_5d": 2396,
+  "foreign_20d": 15819
+ },
+ "rollover": {
+  "next_oi": 12137,
+  "next_oi_change": 936,
+  "next_to_front_ratio_pct": 7.6
+ },
+ "recent": [
+  {
+   "date": "2026-11-27",
+   "price_pct": 4.18,
+   "oi_total_chg": -1300,
+   "foreign_total": -5802
+  },
+  {
+   "date": "2026-11-30",
+   "price_pct": 6.74,
+   "oi_total_chg": -7968,
+   "foreign_total": -6671
+  },
+  {
+   "date": "2026-12-01",
+   "price_pct": 1.52,
+   "oi_total_chg": -4343,
+   "foreign_total": 171
+  },
+  {
+   "date": "2026-12-02",
+   "price_pct": 1.26,
+   "oi_total_chg": -4308,
+   "foreign_total": 339
+  },
+  {
+   "date": "2026-12-03",
+   "price_pct": 3.39,
+   "oi_total_chg": 2286,
+   "foreign_total": 1070
+  },
+  {
+   "date": "2026-12-04",
+   "price_pct": -5.32,
+   "oi_total_chg": -1020,
+   "foreign_total": 7487
+  }
+ ],
+ "intraday": {
+  "date": "2026-12-04",
+  "points": [
+   {
+    "time": "14:44",
+    "baseDate": "2026-12-04",
+    "price": 815.3,
+    "foreign_total": 3666,
+    "inst_total": -4016,
+    "indiv_total": 386,
+    "volume": 147395,
+    "oi": 159292,
+    "kospi200": 814.71
+   },
+   {
+    "time": "15:21",
+    "baseDate": "2026-12-04",
+    "price": 816.65,
+    "foreign_total": 3735,
+    "inst_total": -4127,
+    "indiv_total": 417,
+    "volume": 166217,
+    "oi": 158460,
+    "kospi200": 815.24
+   },
+   {
+    "time": "15:43",
+    "baseDate": "2026-12-04",
+    "price": 813.0,
+    "foreign_total": 4108,
+    "inst_total": -4695,
+    "indiv_total": 632,
+    "volume": 173816,
+    "oi": 159749,
+    "kospi200": 812.65
+   }
+  ]
+ }
+}
