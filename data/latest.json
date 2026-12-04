@@ -52,18 +52,8 @@
    "inst": -8408,
    "indiv": 910
   },
-  "night": {
-   "foreign": 1070,
-   "inst": -672,
-   "indiv": -336,
-   "night_price": null,
-   "source": "07:30 아침 수집"
-  },
-  "total": {
-   "foreign": 8557,
-   "inst": -9080,
-   "indiv": 574
-  },
+  "night": null,
+  "total": null,
   "night_flat_rule": "야간 ±300계약 미만은 작성자 경험상 보합권",
   "others_note": "외국인·기관·개인 합이 0이 아닌 차이는 기타법인 등 빠진 주체 몫"
  },
@@ -80,9 +70,9 @@
    "2026-12-03"
   ],
   "foreign": {
-   "z": 2.16,
+   "z": null,
    "n": 167,
-   "size": "이례적으로 큼"
+   "size": "비교 불가"
   },
   "oi_total_chg": {
    "z": -0.34,
@@ -305,9 +295,9 @@
   "next_to_front_ratio_pct": 7.6,
   "volume": 179275,
   "volume_chg": 69139,
-  "foreign_comparable": 8557,
-  "foreign_z": 2.16,
-  "foreign_size": "이례적으로 큼"
+  "foreign_comparable": null,
+  "foreign_z": null,
+  "foreign_size": "비교 불가"
  },
  "axis1_candidates": [
   {
@@ -365,7 +355,8 @@
  ],
  "unknowns": [
   "어느 주체가 새로 계약을 맺었는지, 정리했는지 (투자자별 미결제약정 비공개)",
-  "월물별 투자자 순매수 (무료 데이터는 전 월물 합계뿐)"
+  "월물별 투자자 순매수 (무료 데이터는 전 월물 합계뿐)",
+  "오늘 야간 투자자별 순매수 (아침 수집 없음 또는 전날 값이 그대로 남아 있어 제외)"
  ],
  "cycle": {
   "since": "2026-09-10",

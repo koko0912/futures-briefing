@@ -47,11 +47,16 @@ def day_status(day):
     return "provisional" if (t.hour, t.minute) < (16, 30) else "final"
 
 
-def night_numbers(day):
+def night_numbers(day, prev=None):
     n = _j("night", f"{day}.json")
     if not n or n.get("baseDate") != day or n.get("fields", {}).get("foreignSettlement") is None:
         return None
     f = n["fields"]
+    # Stale guard (2026-12-04): Daum can flip baseDate to today before replacing the numbers, so the
+    # morning snapshot may still hold the previous day's final totals. Reject an exact match.
+    if prev and all(f.get(a) == prev.get(b) for a, b in (("foreignSettlement", "foreign"),
+                                                          ("institutionSettlement", "inst"), ("privateSettlement", "indiv"))):
+        return None
     return {"foreign": f["foreignSettlement"], "inst": f.get("institutionSettlement"), "indiv": f.get("privateSettlement"),
             "night_price": n.get("night_price"), "source": "07:30 아침 수집"}
 
@@ -82,7 +87,7 @@ def main(today=None):
 
     # ---- investors: timing-aware ----
     status = day_status(day)
-    night = night_numbers(day)
+    night = night_numbers(day, prev)
     raw = {k: last[k] for k in ("foreign", "inst", "indiv")}
     if status == "provisional":
         regular = raw
@@ -186,7 +191,7 @@ def main(today=None):
     unknowns = ["어느 주체가 새로 계약을 맺었는지, 정리했는지 (투자자별 미결제약정 비공개)",
                 "월물별 투자자 순매수 (무료 데이터는 전 월물 합계뿐)"]
     if not night:
-        unknowns.append("오늘 야간 투자자별 순매수 (아침 수집 없음)")
+        unknowns.append("오늘 야간 투자자별 순매수 (아침 수집 없음 또는 전날 값이 그대로 남아 있어 제외)")
     if not _j("intraday", f"{day}.json"):
         unknowns.append("장중 시간대별 흐름 (장중 수집 없음)")
 
