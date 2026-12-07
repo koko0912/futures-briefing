@@ -1,0 +1,14 @@
+{
+ "date": "2026-12-08",
+ "collected_at": "2026-12-08T07:41:46+09:00",
+ "baseDate": "2026-12-08",
+ "fields": {
+  "foreignSettlement": 1606,
+  "institutionSettlement": -870,
+  "privateSettlement": -736,
+  "tradePrice": null,
+  "accTradeVolume": 0
+ },
+ "night_price": null,
+ "prev_close": 806.8
+}
