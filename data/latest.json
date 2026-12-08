@@ -20,47 +20,57 @@
   "change": 13.95,
   "change_pct": 1.73,
   "volume": 100739,
-  "oi": 99522,
-  "oi_change": -40669
+  "oi": 98858,
+  "oi_change": -41333
  },
  "oi_total": {
-  "oi": 182935,
-  "change": 1522,
-  "front_change": -40669,
-  "next_change": 42191,
+  "oi": 182274,
+  "change": 861,
+  "front_change": -41333,
+  "next_change": 42194,
   "down_streak": 0,
   "cycle_peak": 188513,
   "cycle_peak_date": "2026-11-26",
-  "from_cycle_peak": -5578,
+  "from_cycle_peak": -6239,
   "recent_run_up": {
    "from": "2026-11-18",
    "to": "2026-11-26",
    "size": 15061
   },
-  "from_recent_peak": -5578
+  "from_recent_peak": -6239
  },
  "investors": {
   "status": "provisional",
   "timing": "정규장 잠정(15:50 무렵), 야간 미포함",
   "raw_daum": {
-   "foreign": -2797,
-   "inst": 2806,
-   "indiv": 38
+   "foreign": -2917,
+   "inst": 2784,
+   "indiv": 168
   },
   "regular": {
-   "foreign": -2797,
-   "inst": 2806,
-   "indiv": 38
+   "foreign": -2917,
+   "inst": 2784,
+   "indiv": 168
   },
-  "night": null,
-  "total": null,
+  "night": {
+   "foreign": -2917,
+   "inst": 2784,
+   "indiv": 168,
+   "night_price": 820.75,
+   "source": "07:30 아침 수집"
+  },
+  "total": {
+   "foreign": -5834,
+   "inst": 5568,
+   "indiv": 336
+  },
   "night_flat_rule": "야간 ±300계약 미만은 작성자 경험상 보합권",
   "others_note": "외국인·기관·개인 합이 0이 아닌 차이는 기타법인 등 빠진 주체 몫"
  },
  "investors_total": {
-  "foreign": -2797,
-  "inst": 2806,
-  "indiv": 38,
+  "foreign": -2917,
+  "inst": 2784,
+  "indiv": 168,
   "note": "정규장 잠정(15:50 무렵), 야간 미포함"
  },
  "stats": {
@@ -70,12 +80,12 @@
    "2026-12-07"
   ],
   "foreign": {
-   "z": null,
+   "z": -1.58,
    "n": 167,
-   "size": "비교 불가"
+   "size": "이례적으로 큼"
   },
   "oi_total_chg": {
-   "z": 0.34,
+   "z": 0.16,
    "n": 164,
    "size": "평소 범위"
   },
@@ -147,10 +157,10 @@
  "expiry_compare": {
   "today": {
    "d": 2,
-   "front_chg": -40669,
-   "next_chg": 42191,
-   "total_chg": 1522,
-   "next_ratio_pct": 83.81
+   "front_chg": -41333,
+   "next_chg": 42194,
+   "total_chg": 861,
+   "next_ratio_pct": 84.38
   },
   "same_point_past": [
    {
@@ -277,27 +287,27 @@
   "days_left": 2,
   "regime": "expiry_window",
   "price_pct": 1.73,
-  "oi_total": 182935,
-  "oi_total_chg": 1522,
-  "oi_front_chg": -40669,
-  "oi_next_chg": 42191,
-  "oi_total_chg_z": 0.34,
+  "oi_total": 182274,
+  "oi_total_chg": 861,
+  "oi_front_chg": -41333,
+  "oi_next_chg": 42194,
+  "oi_total_chg_z": 0.16,
   "oi_size": "평소 범위",
   "oi_down_streak": 0,
   "oi_down_streak_before_today": 0,
-  "oi_from_cycle_peak": -5578,
+  "oi_from_cycle_peak": -6239,
   "run_up": {
    "from": "2026-11-18",
    "to": "2026-11-26",
    "size": 15061
   },
-  "oi_from_recent_peak": -5578,
-  "next_to_front_ratio_pct": 83.81,
+  "oi_from_recent_peak": -6239,
+  "next_to_front_ratio_pct": 84.38,
   "volume": 100739,
   "volume_chg": -42446,
-  "foreign_comparable": null,
-  "foreign_z": null,
-  "foreign_size": "비교 불가"
+  "foreign_comparable": -5834,
+  "foreign_z": -1.58,
+  "foreign_size": "이례적으로 큼"
  },
  "axis1_candidates": [
   {
@@ -306,7 +316,7 @@
    "support": [
     {
      "g": "front_oi",
-     "t": "12월물 미결제 −40,669"
+     "t": "12월물 미결제 −41,333"
     },
     {
      "g": "history",
@@ -323,7 +333,7 @@
    "support": [
     {
      "g": "next_oi",
-     "t": "다음 월물 미결제 +42,191, 비율 83.81%"
+     "t": "다음 월물 미결제 +42,194, 비율 84.38%"
     },
     {
      "g": "history",
@@ -341,7 +351,7 @@
    "against": [
     {
      "g": "front_oi",
-     "t": "12월물 미결제 −40,669"
+     "t": "12월물 미결제 −41,333"
     }
    ],
    "independent_support": 0,
@@ -350,22 +360,21 @@
  ],
  "unknowns": [
   "어느 주체가 새로 계약을 맺었는지, 정리했는지 (투자자별 미결제약정 비공개)",
-  "월물별 투자자 순매수 (무료 데이터는 전 월물 합계뿐)",
-  "오늘 야간 투자자별 순매수 (아침 수집 없음 또는 전날 값이 그대로 남아 있어 제외)"
+  "월물별 투자자 순매수 (무료 데이터는 전 월물 합계뿐)"
  ],
  "cycle": {
   "since": "2026-09-10",
-  "foreign_net_cum": 37116,
+  "foreign_net_cum": 36996,
   "note": "직전 만기 다음 날부터 외국인 순매수 합(그 기간 산 계약 − 판 계약의 변화량, 보유 잔고 아님)"
  },
  "flow": {
-  "foreign_5d": 6669,
-  "foreign_20d": 9547
+  "foreign_5d": 6549,
+  "foreign_20d": 9427
  },
  "rollover": {
-  "next_oi": 83413,
-  "next_oi_change": 42191,
-  "next_to_front_ratio_pct": 83.81
+  "next_oi": 83416,
+  "next_oi_change": 42194,
+  "next_to_front_ratio_pct": 84.38
  },
  "recent": [
   {
@@ -401,8 +410,8 @@
   {
    "date": "2026-12-08",
    "price_pct": 1.73,
-   "oi_total_chg": 1522,
-   "foreign_total": -2797
+   "oi_total_chg": 861,
+   "foreign_total": -2917
   }
  ],
  "intraday": {

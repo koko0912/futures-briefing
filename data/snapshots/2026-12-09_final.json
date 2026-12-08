@@ -1,0 +1,28 @@
+{
+ "baseDate": "2026-12-08",
+ "openingPrice": 793.0,
+ "highPrice": 821.85,
+ "lowPrice": 787.3,
+ "tradePrice": 820.75,
+ "prevClosingPrice": 806.8,
+ "change": "RISE",
+ "changeRate": 0.0172905305,
+ "changePrice": 13.95,
+ "upperLimit": 871.3,
+ "lowerLimit": 742.3,
+ "accTradeVolume": 100739,
+ "accTradePrice": 20375032662500.0,
+ "foreignSettlement": -2917,
+ "institutionSettlement": 2784,
+ "privateSettlement": 168,
+ "kospi200": {
+  "tradePrice": 822.32,
+  "change": "RISE",
+  "changeRate": 0.0186809375,
+  "changePrice": 15.08
+ },
+ "chartImageUrl": {
+  "day": "https://t1.daumcdn.net/media/finance/chart/kr/futures-mini/d/KR4A016C0004.png",
+  "month": "https://t1.daumcdn.net/media/finance/chart/kr/futures-mini/m/KR4A016C0004.png"
+ }
+}
