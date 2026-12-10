@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-11",
+ "points": [
+  {
+   "time": "05:37",
+   "baseDate": "2026-12-10",
+   "price": 819.05,
+   "foreign_total": -1672,
+   "inst_total": 1621,
+   "indiv_total": -5,
+   "volume": 81158,
+   "oi": null,
+   "kospi200": 823.9
+  }
+ ]
+}

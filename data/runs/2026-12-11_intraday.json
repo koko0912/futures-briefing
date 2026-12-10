@@ -1,0 +1,20 @@
+{
+ "run_at_kst": "2026-12-11T05:37:18+09:00",
+ "mode": "intraday",
+ "contracts": {
+  "front": {
+   "code": "KR4A01730006",
+   "label": "2027-03",
+   "expiry": "2027-03-11"
+  },
+  "next": {
+   "code": "KR4A01760003",
+   "label": "2027-06",
+   "expiry": "2027-06-10"
+  },
+  "prev_expiry": "2026-12-10"
+ },
+ "calendar_trading_day": true,
+ "snapshot_baseDate": "2026-12-10",
+ "intraday_points": 1
+}
