@@ -1,0 +1,19 @@
+{
+ "run_at_kst": "2026-12-11T07:41:55+09:00",
+ "mode": "morning",
+ "contracts": {
+  "front": {
+   "code": "KR4A01730006",
+   "label": "2027-03",
+   "expiry": "2027-03-11"
+  },
+  "next": {
+   "code": "KR4A01760003",
+   "label": "2027-06",
+   "expiry": "2027-06-10"
+  },
+  "prev_expiry": "2026-12-10"
+ },
+ "calendar_trading_day": true,
+ "snapshot_baseDate": "2026-12-11"
+}
