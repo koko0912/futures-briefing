@@ -68,6 +68,8 @@ def main():
     last, prev = series[-1], series[-2]
     cyc = [r for r in series if r["front_expiry"] == last["front_expiry"]]
     c = an["contracts"]
+    FL = f"{int(c['front']['label'][5:7])}월물"
+    NL = f"{int(c['next']['label'][5:7])}월물"
     inv = an["investors"]
     st_ = an["stats"]
     ec = an["expiry_compare"]
@@ -161,7 +163,7 @@ def main():
         card("외국인 선물 순매수", sgn(f_tot) if f_tot is not None else sgn(f_reg),
              f"야간 {sgn(f_night)} · {esc(reg_label)} {sgn(f_reg)}" + (" · 하루 합계" if f_tot is not None else ""),
              f"산 계약 − 판 계약. 크기: {st_['foreign']['size']} (z {st_['foreign']['z']}, {st_['foreign']['n']}일 기준)"),
-        card("전체 미결제약정", int_(oi["oi"]), f"전일 대비 {sgn(oi['change'])} · 12월물 {sgn(oi['front_change'])} / 3월물 {sgn(oi['next_change'])}",
+        card("전체 미결제약정", int_(oi["oi"]), f"전일 대비 {sgn(oi['change'])} · {FL} {sgn(oi['front_change'])} / {NL} {sgn(oi['next_change'])}",
              f"정리되지 않은 계약 수. 계약마다 사는 쪽·파는 쪽이 짝이라 방향은 알려주지 않아요. 변화 크기: {st_['oi_total_chg']['size']} (z {st_['oi_total_chg']['z']})"),
         card(f"다음 월물 비율 (만기 {ec['today']['d']}거래일 전)", f"{ratio}%",
              "지난 만기 같은 시점 " + (", ".join(f"{p['expiry'][5:7]}월물 {p['next_ratio_pct']}%" for p in same) if same else "비교 없음"),
@@ -248,12 +250,12 @@ img {{ width: 100%; margin: 3px 0; max-height: 62mm; object-fit: contain; }} .bo
 <p class="what">현물은 낮에만 열려요. 그래서 현물과 비교하는 선물 숫자는 정규장 숫자예요. 야간 선물은 따로 봐요.</p>
 <table><tr><th>시간대</th><th>현물 외국인</th><th>선물 외국인</th><th>선물 기관</th><th>선물 개인</th></tr>{flow_tbl}</table>
 <p class="note">선물 단위: 계약. 야간 출처: {esc(night_src)}. 정규장 선물: {esc(inv['timing'])}. 외국인·기관·개인 합이 0이 아닌 건 기타법인 등 빠진 주체 몫이에요.
-선물 {last['close']:,.2f} · 현물(코스피200) {snapc['kospi200']['tradePrice'] if basis is not None else '-'} · 베이시스(선물 − 현물) {f'{basis:+.2f}pt' if basis is not None else '확인 불가'} · 거래량 {int_(last['volume'])}계약(전일 {int_(prev['volume'])}).</p>
+선물 {last['close']:,.2f} · 현물(코스피200) {snapc['kospi200']['tradePrice'] if basis is not None else '-'} · 베이시스(선물 − 현물) {f'{basis:+.2f}pt' if basis is not None else '확인 불가'} · 거래량 {int_(last['volume'])}계약(전일 {int_(prev['volume']) if prev.get('front_expiry') == last.get('front_expiry') else '만기 전 다른 월물이라 비교 생략'}).</p>
 <p class="note">{spot_line}</p>
 </div>
 <div class="sec"><h2>② 미결제약정 — 판이 커졌나, 작아졌나</h2>
 {img('oi', '미결제약정 추이')}
-<div class="box">전체 {int_(oi['oi'])}계약({sgn(oi['change'])}) = 12월물 {int_(last['oi_front'])}({sgn(oi['front_change'])}) + 3월물 {int_(last['oi_next'])}({sgn(oi['next_change'])}).
+<div class="box">전체 {int_(oi['oi'])}계약({sgn(oi['change'])}) = {FL} {int_(last['oi_front'])}({sgn(oi['front_change'])}) + {NL} {int_(last['oi_next'])}({sgn(oi['next_change'])}).
 {f"{oi['down_streak']}일 연속 감소 중. " if oi['down_streak'] > 1 else ""}사이클 최고치 {oi['cycle_peak_date'][5:].replace('-', '/')} {int_(oi['cycle_peak'])}계약 대비 {sgn(oi['from_cycle_peak'])}.
 {f"최근 급증 구간 {oi['recent_run_up']['from'][5:].replace('-', '/')}~{oi['recent_run_up']['to'][5:].replace('-', '/')} {sgn(oi['recent_run_up']['size'])} 중 고점 대비 {sgn(oi['from_recent_peak'])}." if oi.get('recent_run_up') else ""}</div>
 <p class="note">세로축은 0에서 시작하지 않아요(변화를 잘 보이게 하려고). {esc(st_['method'])}</p>

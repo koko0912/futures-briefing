@@ -17,17 +17,17 @@
  "expiry_week": false,
  "front": {
   "close": 773.6,
-  "change": -61.4,
-  "change_pct": null,
+  "change": -45.45,
+  "change_pct": -5.55,
   "volume": 111000,
   "oi": 140486,
-  "oi_change": null
+  "oi_change": 3005
  },
  "oi_total": {
   "oi": 143869,
-  "change": null,
-  "front_change": null,
-  "next_change": null,
+  "change": 3010,
+  "front_change": 3005,
+  "next_change": 5,
   "down_streak": 0,
   "cycle_peak": 143869,
   "cycle_peak_date": "2026-12-11",
@@ -48,20 +48,11 @@
    "inst": -1182,
    "indiv": -1918
   },
-  "night": {
-   "foreign": -1672,
-   "inst": 1621,
-   "indiv": -5,
-   "night_price": null,
-   "source": "07:30 아침 수집"
-  },
-  "total": {
-   "foreign": 1554,
-   "inst": 439,
-   "indiv": -1923
-  },
+  "night": null,
+  "total": null,
   "night_flat_rule": "야간 ±300계약 미만은 작성자 경험상 보합권",
-  "others_note": "외국인·기관·개인 합이 0이 아닌 차이는 기타법인 등 빠진 주체 몫"
+  "others_note": "외국인·기관·개인 합이 0이 아닌 차이는 기타법인 등 빠진 주체 몫",
+  "night_note": "07:30 아침 수집값(−1,672/+1,621/−5)이 12/10 19:37 수집한 12/10 하루 합계와 같고 거래량 0이라 12/11 야간 값으로 쓰지 않음"
  },
  "investors_total": {
   "foreign": 3226,
@@ -81,9 +72,9 @@
    "size": "평소 범위"
   },
   "oi_total_chg": {
-   "z": null,
+   "z": 0.73,
    "n": 164,
-   "size": "비교 불가"
+   "size": "평소보다 큼"
   },
   "baseline_used": "normal",
   "method": "오늘 값을 평상시 과거 일별 값(2026-03-12~, 167일)의 평균·표준편차와 비교한 z. |z|<0.5 평소 범위, 0.5~1.5 평소보다 큼, 1.5 이상 이례적",
@@ -153,9 +144,9 @@
  "expiry_compare": {
   "today": {
    "d": 58,
-   "front_chg": null,
-   "next_chg": null,
-   "total_chg": null,
+   "front_chg": 3005,
+   "next_chg": 5,
+   "total_chg": 3010,
    "next_ratio_pct": 2.41
   },
   "same_point_past": [],
@@ -282,13 +273,13 @@
  "features": {
   "days_left": 58,
   "regime": "normal",
-  "price_pct": null,
+  "price_pct": -5.55,
   "oi_total": 143869,
-  "oi_total_chg": null,
-  "oi_front_chg": null,
-  "oi_next_chg": null,
-  "oi_total_chg_z": null,
-  "oi_size": "비교 불가",
+  "oi_total_chg": 3010,
+  "oi_front_chg": 3005,
+  "oi_next_chg": 5,
+  "oi_total_chg_z": 0.73,
+  "oi_size": "평소보다 큼",
   "oi_down_streak": 0,
   "oi_down_streak_before_today": 0,
   "oi_from_cycle_peak": 0,
@@ -297,7 +288,7 @@
   "next_to_front_ratio_pct": 2.41,
   "volume": 111000,
   "volume_chg": 100422,
-  "foreign_comparable": 1554,
+  "foreign_comparable": 3226,
   "foreign_z": 0.34,
   "foreign_size": "평소 범위"
  },
@@ -342,7 +333,7 @@
  },
  "rollover": {
   "next_oi": 3383,
-  "next_oi_change": null,
+  "next_oi_change": 5,
   "next_to_front_ratio_pct": 2.41
  },
  "recent": [
@@ -390,5 +381,6 @@
     "kospi200": 823.9
    }
   ]
- }
+ },
+ "correction_note": "2026-12-11 보고서 작성 시 수정: 새 사이클 첫날이라 비어 있던 증감을 data/history CSV(3월물 137,481→140,486, 6월물 3,378→3,383)와 snapshot(전일 819.05→773.60)으로 계산해 채움"
 }
