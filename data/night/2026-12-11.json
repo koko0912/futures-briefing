@@ -1,14 +1,14 @@
 {
  "date": "2026-12-11",
- "collected_at": "2026-12-11T07:41:55+09:00",
+ "collected_at": "2026-12-11T20:41:29+09:00",
  "baseDate": "2026-12-11",
  "fields": {
-  "foreignSettlement": -1672,
-  "institutionSettlement": 1621,
-  "privateSettlement": -5,
-  "tradePrice": null,
-  "accTradeVolume": 0
+  "foreignSettlement": 2990,
+  "institutionSettlement": -1581,
+  "privateSettlement": -1269,
+  "tradePrice": 773.6,
+  "accTradeVolume": 111000
  },
- "night_price": null,
+ "night_price": 773.6,
  "prev_close": 819.05
 }
