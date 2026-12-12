@@ -39,34 +39,34 @@
   "status": "provisional",
   "timing": "정규장 잠정(15:50 무렵), 야간 미포함",
   "raw_daum": {
-   "foreign": 3226,
-   "inst": -1182,
-   "indiv": -1918
+   "foreign": 2990,
+   "inst": -1581,
+   "indiv": -1269
   },
   "regular": {
-   "foreign": 3226,
-   "inst": -1182,
-   "indiv": -1918
+   "foreign": 2990,
+   "inst": -1581,
+   "indiv": -1269
   },
   "night": {
-   "foreign": -1672,
-   "inst": 1621,
-   "indiv": -5,
-   "night_price": null,
+   "foreign": 2990,
+   "inst": -1581,
+   "indiv": -1269,
+   "night_price": 773.6,
    "source": "07:30 아침 수집"
   },
   "total": {
-   "foreign": 1554,
-   "inst": 439,
-   "indiv": -1923
+   "foreign": 5980,
+   "inst": -3162,
+   "indiv": -2538
   },
   "night_flat_rule": "야간 ±300계약 미만은 작성자 경험상 보합권",
   "others_note": "외국인·기관·개인 합이 0이 아닌 차이는 기타법인 등 빠진 주체 몫"
  },
  "investors_total": {
-  "foreign": 3226,
-  "inst": -1182,
-  "indiv": -1918,
+  "foreign": 2990,
+  "inst": -1581,
+  "indiv": -1269,
   "note": "정규장 잠정(15:50 무렵), 야간 미포함"
  },
  "stats": {
@@ -76,9 +76,9 @@
    "2026-12-10"
   ],
   "foreign": {
-   "z": 0.34,
+   "z": 1.49,
    "n": 167,
-   "size": "평소 범위"
+   "size": "평소보다 큼"
   },
   "oi_total_chg": {
    "z": null,
@@ -297,9 +297,9 @@
   "next_to_front_ratio_pct": 2.41,
   "volume": 111000,
   "volume_chg": 100422,
-  "foreign_comparable": 1554,
-  "foreign_z": 0.34,
-  "foreign_size": "평소 범위"
+  "foreign_comparable": 5980,
+  "foreign_z": 1.49,
+  "foreign_size": "평소보다 큼"
  },
  "axis1_candidates": [
   {
@@ -333,12 +333,12 @@
  ],
  "cycle": {
   "since": "2026-12-10",
-  "foreign_net_cum": 3226,
+  "foreign_net_cum": 2990,
   "note": "직전 만기 다음 날부터 외국인 순매수 합(그 기간 산 계약 − 판 계약의 변화량, 보유 잔고 아님)"
  },
  "flow": {
-  "foreign_5d": 3226,
-  "foreign_20d": 3226
+  "foreign_5d": 2990,
+  "foreign_20d": 2990
  },
  "rollover": {
   "next_oi": 3383,
@@ -350,7 +350,7 @@
    "date": "2026-12-11",
    "price_pct": null,
    "oi_total_chg": null,
-   "foreign_total": 3226
+   "foreign_total": 2990
   }
  ],
  "intraday": {
